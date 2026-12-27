@@ -1,0 +1,11 @@
+{
+ "note": "Web pages cited by the project. Copies are cached in data/private/sources/ (git-ignored, not redistributed); src/fetch.py downloads a missing copy and stops if its SHA-256 differs from the one recorded here.",
+ "pages": {
+  "shaggy.html": {"url": "https://www.ringing.info/shaggy.html", "retrieved_utc": "2026-12-27T14:57:11+00:00", "sha256": "a93274e539ad8245ef27b0d4a1ec1cb73e2a255f4fdcf4f16e1ed46ae4ec1a09"},
+  "ccmr1973.htm": {"url": "http://www.methods.org.uk/archive/ccmr1973.htm", "retrieved_utc": "2026-12-27T14:57:17+00:00", "sha256": "fcd6f36a62da48464fc0260701b1d707ed588ce7807129dc6a0f7b3829eaf8a2"},
+  "ccmr1988.htm": {"url": "http://www.methods.org.uk/archive/ccmr1988.htm", "retrieved_utc": "2026-12-27T14:57:20+00:00", "sha256": "63999817553bc91a2eea27765e440fbe8e88c43b00b8a7bcc75da7a658262fc6"},
+  "025421.html": {"url": "https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-April/025421.html", "retrieved_utc": "2026-12-27T14:57:40+00:00", "sha256": "f7b1391a76cb0397581e92e87a5e1f5d57b1e59e21594a0357a819fc1e8750e7"},
+  "glossary_C.html": {"url": "https://jaharrison.me.uk/Ringing/Glossary/C.html", "retrieved_utc": "2026-12-27T15:03:43+00:00", "sha256": "f1d13608a975c63ae5331015be47883b5b99fe3024e5047d1e4bbb38178309e9"},
+  "elementsofcampan00hubbiala_djvu.txt": {"url": "https://archive.org/download/elementsofcampan00hubbiala/elementsofcampan00hubbiala_djvu.txt", "retrieved_utc": "2026-12-27T15:02:23+00:00", "sha256": "bb2e6994072583362bd98c20208bb050a0c65c154bba14754a89d59e64da6807"}
+ }
+}

@@ -1,0 +1,4959 @@
+{
+ "meta": {
+  "built": "2026-12-27T16:45:54+00:00",
+  "seed": 20150430,
+  "sample_n": 300000,
+  "bootstrap_b": 5000,
+  "bootstrap_b_headline": 50000,
+  "ci_level": 0.99,
+  "source_url": "https://methods.cccbr.org.uk/xml/CCCBR_methods.xml.zip",
+  "retrieved_utc": "2026-12-27T13:18:09+00:00",
+  "collection_date": "2026-12-22",
+  "sha256": "afb43ea6b3c72b7a91d238d5fabca50532c064b641afdca592f3e08e725fc932",
+  "attribution": "Method names, notation and performance dates: Central Council of Church Bell Ringers methods collection (methods.cccbr.org.uk).",
+  "sample_seconds": 8.9,
+  "build_seconds": 87.0
+ },
+ "space": {
+  "total": 501783677,
+  "by_lead_end": {
+   "12": 327806079,
+   "18": 173977598
+  },
+  "smith_rule_total": 541822598,
+  "smith_published": 541822598,
+  "smith_match": true,
+  "smith_source": "https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-April/025421.html",
+  "smith_note": "Richard Smith listed the methods under the lead-true rule (a 13-day run, 18 GB of output); this project counts them, it does not list them.",
+  "smith_minus_course_true": 40038921,
+  "regular_no_truth": 1279974085,
+  "course_true_share_of_smith": 0.9261,
+  "smith_course_false_share": 0.0739,
+  "six_bell": {
+   "dp": {
+    "regular": 15091,
+    "smith_rule": 2338,
+    "course_true": 1567
+   },
+   "brute": {
+    "regular": 15091,
+    "smith_rule": 2338,
+    "course_true": 1567
+   },
+   "brute_lead_true": 3229
+  },
+  "count_seconds": {
+   "course_true_forward": 4.6,
+   "course_true_rank_tables": 5.0,
+   "smith_rule_single_process_sum": 35.6,
+   "regular_no_truth": 4.5,
+   "exact_metric_distributions": {
+    "runs": 16.5,
+    "crus": 14.9,
+    "turns": 15.7,
+    "crus_5678": 13.9,
+    "crus_no5678": 14.4
+   },
+   "note": "Python, one process per count, measured on the build machine (arm64, Darwin)"
+  },
+  "bailey_well_formed_surprise_major": {
+   "n": 131788,
+   "source": "https://www.ringing.info/all-surprise-major/",
+   "note": "Roger Bailey, 2010; tighter rules than this space."
+  }
+ },
+ "named": {
+  "library_total": 25191,
+  "td_major": 8506,
+  "td_major_by_class": {
+   "Delight": 1970,
+   "Surprise": 6371,
+   "Treble Bob": 165
+  },
+  "in_scope": 7941,
+  "one_in": 63189,
+  "percent": 0.00158,
+  "excluded": [
+   {
+    "reason": "lead head not a Plain Bob lead head",
+    "n": 204
+   },
+   {
+    "reason": "little method (treble does not go to 8th place)",
+    "n": 118
+   },
+   {
+    "reason": "a bell makes more than two blows in one place",
+    "n": 109
+   },
+   {
+    "reason": "not palindromic about the half-lead",
+    "n": 102
+   },
+   {
+    "reason": "treble dodges more than once in each position (lead longer than 32)",
+    "n": 15
+   },
+   {
+    "reason": "lead-end change not 12 or 18",
+    "n": 10
+   },
+   {
+    "reason": "more than one hunt bell",
+    "n": 6
+   },
+   {
+    "reason": "plain course false (a row repeats)",
+    "n": 1
+   }
+  ],
+  "leadheads_checked": 7941,
+  "leadheads_agree": 7941,
+  "first_year": 1718,
+  "last_year": 2026,
+  "with_date": 7928,
+  "without_date": 13,
+  "batch": {
+   "n": 496,
+   "building": "S Andrew the Great",
+   "building_distinct": 1,
+   "town": "Cambridge",
+   "town_distinct": 1,
+   "society": "Ely Diocesan Association",
+   "society_distinct": 1,
+   "kind": "firstInclusionInTowerbellPeal",
+   "kind_distinct": 1,
+   "year": 1983
+  }
+ },
+ "metrics": {
+  "runs": {
+   "label": "4-bell runs",
+   "short": "runs",
+   "definition": "Rows of the 224-row plain course with four consecutive bells in order, up or down (1234 to 5678 or 4321 to 8765), in positions 1-4 or 5-8; a row with both counts twice.",
+   "source": null,
+   "exact": true,
+   "values": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+   ],
+   "space_counts": [
+    38551648,
+    29596021,
+    24787441,
+    49528433,
+    25854274,
+    47799856,
+    22452731,
+    45703874,
+    17537776,
+    40487635,
+    13673831,
+    34627394,
+    10615850,
+    27297882,
+    7341735,
+    20623283,
+    4748878,
+    14498268,
+    2989077,
+    9411364,
+    1736361,
+    5599536,
+    919750,
+    2907401,
+    414090,
+    1276501,
+    153591,
+    448461,
+    44049,
+    121593,
+    8960,
+    22570,
+    1097,
+    2466
+   ],
+   "named": [
+    0.00277,
+    0.002393,
+    0.002267,
+    0.030601,
+    0.014482,
+    0.018512,
+    0.022919,
+    0.058935,
+    0.028712,
+    0.051631,
+    0.028208,
+    0.06309,
+    0.084876,
+    0.060698,
+    0.06712,
+    0.054401,
+    0.077572,
+    0.061075,
+    0.082483,
+    0.030475,
+    0.039542,
+    0.023801,
+    0.03249,
+    0.013348,
+    0.013852,
+    0.011334,
+    0.007934,
+    0.005289,
+    0.003526,
+    0.002896,
+    0.000504,
+    0.001133,
+    0.0,
+    0.001133
+   ],
+   "named_without_batch": [
+    0.002955,
+    0.002552,
+    0.002418,
+    0.032639,
+    0.015447,
+    0.019745,
+    0.024446,
+    0.062861,
+    0.030625,
+    0.055071,
+    0.030087,
+    0.067025,
+    0.090531,
+    0.057488,
+    0.071592,
+    0.051847,
+    0.08274,
+    0.045937,
+    0.087979,
+    0.023103,
+    0.042176,
+    0.0137,
+    0.034654,
+    0.007522,
+    0.014775,
+    0.008328,
+    0.008462,
+    0.00403,
+    0.003761,
+    0.002552,
+    0.000537,
+    0.001209,
+    0.0,
+    0.001209
+   ],
+   "space_mean": 10.5727,
+   "named_mean": 16.9238,
+   "named_mean_without_batch": 16.6034,
+   "score": 0.7909,
+   "ci99": [
+    0.7727,
+    0.8178
+   ],
+   "score_without_batch": 0.7808,
+   "ci99_without_batch": [
+    0.7722,
+    0.7893
+   ],
+   "ci99_society": [
+    0.7648,
+    0.8165
+   ],
+   "score_equal_society": 0.8141,
+   "score_strict": 0.7733,
+   "score_at_least": 0.8084,
+   "sample": {
+    "n": 300000,
+    "seed": 20150430,
+    "mean": 10.5777,
+    "counts": [
+     23064,
+     17534,
+     14805,
+     29579,
+     15634,
+     28943,
+     13455,
+     27068,
+     10649,
+     24024,
+     8044,
+     20608,
+     6288,
+     16172,
+     4391,
+     12427,
+     2875,
+     8694,
+     1718,
+     5708,
+     1065,
+     3395,
+     565,
+     1777,
+     251,
+     782,
+     102,
+     265,
+     31,
+     71,
+     4,
+     11,
+     0,
+     1
+    ]
+   },
+   "matched": [
+    {
+     "key": "none",
+     "label": "No matching",
+     "n_cells": 1,
+     "exact": true,
+     "score": 0.7909,
+     "ci99": [
+      0.7727,
+      0.8178
+     ],
+     "score_without_batch": 0.7808,
+     "ci99_without_batch": [
+      0.7718,
+      0.7899
+     ],
+     "class_mean": 10.5727,
+     "class_mean_without_batch": 10.5727
+    },
+    {
+     "key": "places",
+     "label": "Same places per half-lead",
+     "n_cells": 9,
+     "exact": true,
+     "score": 0.797,
+     "ci99": [
+      0.7789,
+      0.8231
+     ],
+     "score_without_batch": 0.7872,
+     "ci99_without_batch": [
+      0.7775,
+      0.7967
+     ],
+     "class_mean": 10.6317,
+     "class_mean_without_batch": 10.6366
+    },
+    {
+     "key": "places_78_le",
+     "label": "Same places, 78-place changes and lead-end change",
+     "n_cells": 44,
+     "exact": true,
+     "score": 0.8118,
+     "ci99": [
+      0.7961,
+      0.8328
+     ],
+     "score_without_batch": 0.8042,
+     "ci99_without_batch": [
+      0.7952,
+      0.8132
+     ],
+     "class_mean": 10.3107,
+     "class_mean_without_batch": 10.2517
+    },
+    {
+     "key": "places_78_le_rp",
+     "label": "Same places, 78-place changes, lead-end change and right-place",
+     "n_cells": 64,
+     "exact": true,
+     "score": 0.807,
+     "ci99": [
+      0.7911,
+      0.8285
+     ],
+     "score_without_batch": 0.7991,
+     "ci99_without_batch": [
+      0.7897,
+      0.8078
+     ],
+     "class_mean": 10.4459,
+     "class_mean_without_batch": 10.3923
+    }
+   ]
+  },
+  "crus": {
+   "label": "Combination roll-ups",
+   "short": "roll-ups",
+   "definition": "Rows of the 224-row plain course ending in any two of 4, 5 and 6 (either order) and then 78, such as 4678 or 6578. 144 of the 40,320 rows on eight bells are of this kind.",
+   "source": "https://jaharrison.me.uk/Ringing/Glossary/C.html",
+   "exact": true,
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "space_counts": [
+    14604692,
+    55873098,
+    76525871,
+    82341737,
+    69577703,
+    64699696,
+    23838133,
+    114322747
+   ],
+   "named": [
+    0.000882,
+    0.007808,
+    0.022415,
+    0.073542,
+    0.127944,
+    0.088906,
+    0.268606,
+    0.409898
+   ],
+   "named_without_batch": [
+    0.00094,
+    0.008328,
+    0.023909,
+    0.078442,
+    0.136467,
+    0.094829,
+    0.286501,
+    0.370584
+   ],
+   "space_mean": 4.9879,
+   "named_mean": 6.7105,
+   "named_mean_without_batch": 6.6246,
+   "score": 0.7234,
+   "ci99": [
+    0.7054,
+    0.7519
+   ],
+   "score_without_batch": 0.7125,
+   "ci99_without_batch": [
+    0.7044,
+    0.7205
+   ],
+   "ci99_society": [
+    0.6926,
+    0.7487
+   ],
+   "score_equal_society": 0.7142,
+   "score_strict": 0.6475,
+   "score_at_least": 0.7993,
+   "sample": {
+    "n": 300000,
+    "seed": 20150430,
+    "mean": 4.9873,
+    "counts": [
+     8751,
+     33199,
+     46093,
+     49069,
+     41564,
+     38799,
+     14318,
+     68207
+    ]
+   },
+   "matched": [
+    {
+     "key": "none",
+     "label": "No matching",
+     "n_cells": 1,
+     "exact": true,
+     "score": 0.7234,
+     "ci99": [
+      0.7054,
+      0.7519
+     ],
+     "score_without_batch": 0.7125,
+     "ci99_without_batch": [
+      0.7038,
+      0.7207
+     ],
+     "class_mean": 4.9879,
+     "class_mean_without_batch": 4.9879
+    },
+    {
+     "key": "places",
+     "label": "Same places per half-lead",
+     "n_cells": 9,
+     "exact": true,
+     "score": 0.7443,
+     "ci99": [
+      0.7267,
+      0.7703
+     ],
+     "score_without_batch": 0.7346,
+     "ci99_without_batch": [
+      0.7248,
+      0.743
+     ],
+     "class_mean": 5.0152,
+     "class_mean_without_batch": 5.0176
+    },
+    {
+     "key": "places_78_le",
+     "label": "Same places, 78-place changes and lead-end change",
+     "n_cells": 44,
+     "exact": true,
+     "score": 0.7987,
+     "ci99": [
+      0.7874,
+      0.8109
+     ],
+     "score_without_batch": 0.7947,
+     "ci99_without_batch": [
+      0.7859,
+      0.8025
+     ],
+     "class_mean": 4.605,
+     "class_mean_without_batch": 4.5494
+    },
+    {
+     "key": "places_78_le_rp",
+     "label": "Same places, 78-place changes, lead-end change and right-place",
+     "n_cells": 64,
+     "exact": true,
+     "score": 0.7941,
+     "ci99": [
+      0.7825,
+      0.807
+     ],
+     "score_without_batch": 0.7898,
+     "ci99_without_batch": [
+      0.7809,
+      0.7982
+     ],
+     "class_mean": 4.6621,
+     "class_mean_without_batch": 4.6093
+    }
+   ],
+   "parts": {
+    "crus_5678": {
+     "label": "Rows ending 5678",
+     "short": "rows ending 5678",
+     "definition": "Roll-ups that end 5678, which are also 4-bell runs: 24 of the 144 rows.",
+     "exact": true,
+     "score": 0.7996,
+     "ci99": [
+      0.7893,
+      0.8088
+     ],
+     "score_without_batch": 0.7975,
+     "ci99_without_batch": [
+      0.7879,
+      0.8062
+     ],
+     "space_mean": 2.4871,
+     "named_mean": 4.5292,
+     "named_mean_without_batch": 4.5351,
+     "matched": {
+      "key": "places_78_le_rp",
+      "label": "Same places, 78-place changes, lead-end change and right-place",
+      "n_cells": 64,
+      "exact": true,
+      "score": 0.7782,
+      "ci99": [
+       0.7681,
+       0.7874
+      ],
+      "score_without_batch": 0.7769,
+      "ci99_without_batch": [
+       0.767,
+       0.7866
+      ],
+      "class_mean": 2.6724,
+      "class_mean_without_batch": 2.6729
+     }
+    },
+    "crus_no5678": {
+     "label": "The other five roll-ups",
+     "short": "other roll-ups",
+     "definition": "Roll-ups ending 4578, 5478, 4678, 6478 or 6578: 120 of the 144 rows.",
+     "exact": true,
+     "score": 0.4445,
+     "ci99": [
+      0.4197,
+      0.4908
+     ],
+     "score_without_batch": 0.4267,
+     "ci99_without_batch": [
+      0.4187,
+      0.435
+     ],
+     "space_mean": 2.5007,
+     "named_mean": 2.1813,
+     "named_mean_without_batch": 2.0895,
+     "matched": {
+      "key": "places_78_le_rp",
+      "label": "Same places, 78-place changes, lead-end change and right-place",
+      "n_cells": 64,
+      "exact": true,
+      "score": 0.5602,
+      "ci99": [
+       0.5454,
+       0.5802
+      ],
+      "score_without_batch": 0.5531,
+      "ci99_without_batch": [
+       0.5443,
+       0.5617
+      ],
+      "class_mean": 1.9897,
+      "class_mean_without_batch": 1.9364
+     }
+    }
+   }
+  },
+  "turns": {
+   "label": "Turns in the blue line",
+   "short": "turns",
+   "definition": "How often one working bell changes its motion (up, down or staying in place) between consecutive blows over the whole plain course, taken as a cycle. It is the same for every working bell. Fewer turns means a smoother line to learn.",
+   "source": null,
+   "exact": true,
+   "values": [
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184,
+    188,
+    192,
+    196,
+    200,
+    204,
+    208,
+    212
+   ],
+   "space_counts": [
+    5,
+    10,
+    117,
+    279,
+    1304,
+    3034,
+    12274,
+    29258,
+    87201,
+    205023,
+    525618,
+    1137169,
+    2445942,
+    4853697,
+    9134056,
+    15588520,
+    24915818,
+    36795771,
+    49433925,
+    59660232,
+    64662228,
+    64481373,
+    56737559,
+    42189216,
+    29931900,
+    18084075,
+    11909509,
+    4814472,
+    4144092
+   ],
+   "named": [
+    0.0,
+    0.0,
+    0.0,
+    0.000126,
+    0.0,
+    0.0,
+    0.00063,
+    0.000882,
+    0.002141,
+    0.004282,
+    0.011711,
+    0.015237,
+    0.030475,
+    0.058053,
+    0.078076,
+    0.104143,
+    0.128699,
+    0.148596,
+    0.115351,
+    0.08538,
+    0.057675,
+    0.065861,
+    0.015993,
+    0.008815,
+    0.002519,
+    0.001133,
+    0.000756,
+    0.000126,
+    0.063342
+   ],
+   "named_without_batch": [
+    0.0,
+    0.0,
+    0.0,
+    0.000134,
+    0.0,
+    0.0,
+    0.000672,
+    0.00094,
+    0.002283,
+    0.004567,
+    0.012492,
+    0.016253,
+    0.032505,
+    0.061921,
+    0.083277,
+    0.111081,
+    0.137273,
+    0.158496,
+    0.123036,
+    0.091068,
+    0.061518,
+    0.070248,
+    0.017058,
+    0.009402,
+    0.002686,
+    0.001209,
+    0.000806,
+    0.000134,
+    0.00094
+   ],
+   "space_mean": 180.6273,
+   "named_mean": 169.5469,
+   "named_mean_without_batch": 166.7186,
+   "score": 0.2538,
+   "ci99": [
+    0.1985,
+    0.3743
+   ],
+   "score_without_batch": 0.2044,
+   "ci99_without_batch": [
+    0.1976,
+    0.2112
+   ],
+   "ci99_society": [
+    0.188,
+    0.3734
+   ],
+   "score_equal_society": 0.2246,
+   "score_strict": 0.2221,
+   "score_at_least": 0.2855,
+   "sample": {
+    "n": 300000,
+    "seed": 20150430,
+    "mean": 180.6315,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     8,
+     18,
+     65,
+     132,
+     339,
+     664,
+     1368,
+     2876,
+     5572,
+     9313,
+     14959,
+     21914,
+     29495,
+     35567,
+     38870,
+     38326,
+     34229,
+     24992,
+     17981,
+     10772,
+     7191,
+     2872,
+     2473
+    ]
+   },
+   "matched": [
+    {
+     "key": "none",
+     "label": "No matching",
+     "n_cells": 1,
+     "exact": true,
+     "score": 0.2538,
+     "ci99": [
+      0.1985,
+      0.3743
+     ],
+     "score_without_batch": 0.2044,
+     "ci99_without_batch": [
+      0.1977,
+      0.2111
+     ],
+     "class_mean": 180.6273,
+     "class_mean_without_batch": 180.6273
+    },
+    {
+     "key": "places",
+     "label": "Same places per half-lead",
+     "n_cells": 9,
+     "exact": true,
+     "score": 0.4901,
+     "ci99": [
+      0.4492,
+      0.5737
+     ],
+     "score_without_batch": 0.4564,
+     "ci99_without_batch": [
+      0.4481,
+      0.4647
+     ],
+     "class_mean": 169.3095,
+     "class_mean_without_batch": 168.6524
+    },
+    {
+     "key": "places_78_le",
+     "label": "Same places, 78-place changes and lead-end change",
+     "n_cells": 44,
+     "exact": true,
+     "score": 0.5083,
+     "ci99": [
+      0.4692,
+      0.5881
+     ],
+     "score_without_batch": 0.4763,
+     "ci99_without_batch": [
+      0.4681,
+      0.4846
+     ],
+     "class_mean": 168.6036,
+     "class_mean_without_batch": 167.5692
+    },
+    {
+     "key": "places_78_le_rp",
+     "label": "Same places, 78-place changes, lead-end change and right-place",
+     "n_cells": 64,
+     "exact": true,
+     "score": 0.5068,
+     "ci99": [
+      0.4677,
+      0.5868
+     ],
+     "score_without_batch": 0.4747,
+     "ci99_without_batch": [
+      0.4666,
+      0.4826
+     ],
+     "class_mean": 168.6554,
+     "class_mean_without_batch": 167.627
+    }
+   ]
+  }
+ },
+ "metrics_tried": {
+  "entropy": {
+   "label": "Place-notation entropy",
+   "definition": "Shannon entropy (bits) of the 17 changes of the half-lead plus the lead-end change. Not used: it moves with the number of places and has no exact route through the counting.",
+   "sampled": true,
+   "n": 300000,
+   "seed": 20150430,
+   "score": 0.055,
+   "ci99": [
+    0.0478,
+    0.067
+   ],
+   "score_without_batch": 0.0508,
+   "named_mean": 2.5676,
+   "sample_mean": 3.0379,
+   "sample_share_zero": 0.0,
+   "named_share_zero": 0.0
+  },
+  "named_rows": {
+   "label": "Named rows in the plain course",
+   "definition": "Rows of the plain course that are Queens (13572468), Kings (75312468), Tittums (15263748), Whittingtons (12753468), Backrounds (87654321). Not used: too rare in a plain course.",
+   "sampled": true,
+   "n": 300000,
+   "seed": 20150430,
+   "score": 0.5686,
+   "ci99": [
+    0.5383,
+    0.63
+   ],
+   "score_without_batch": 0.544,
+   "named_mean": 0.2697,
+   "sample_mean": 0.1261,
+   "sample_share_zero": 0.8763,
+   "named_share_zero": 0.7397
+  }
+ },
+ "matched_method": "Each named method is compared with every method in its cell, using exact counts of how many methods in the cell have each value (a dynamic programme over the whole space), so the matched figures involve no random draws and cover every named method.",
+ "timeline": {
+  "bins": [
+   {
+    "label": "1718-1929",
+    "from": 1718,
+    "to": 1929,
+    "pooled": true,
+    "n": 43,
+    "n_without_batch": 43
+   },
+   {
+    "label": "1930s",
+    "from": 1930,
+    "to": 1939,
+    "pooled": false,
+    "n": 124,
+    "n_without_batch": 124
+   },
+   {
+    "label": "1940s",
+    "from": 1940,
+    "to": 1949,
+    "pooled": false,
+    "n": 34,
+    "n_without_batch": 34
+   },
+   {
+    "label": "1950s",
+    "from": 1950,
+    "to": 1959,
+    "pooled": false,
+    "n": 225,
+    "n_without_batch": 225
+   },
+   {
+    "label": "1960s",
+    "from": 1960,
+    "to": 1969,
+    "pooled": false,
+    "n": 471,
+    "n_without_batch": 471
+   },
+   {
+    "label": "1970s",
+    "from": 1970,
+    "to": 1979,
+    "pooled": false,
+    "n": 765,
+    "n_without_batch": 765
+   },
+   {
+    "label": "1980s",
+    "from": 1980,
+    "to": 1989,
+    "pooled": false,
+    "n": 1500,
+    "n_without_batch": 1004
+   },
+   {
+    "label": "1990s",
+    "from": 1990,
+    "to": 1999,
+    "pooled": false,
+    "n": 1588,
+    "n_without_batch": 1588
+   },
+   {
+    "label": "2000s",
+    "from": 2000,
+    "to": 2009,
+    "pooled": false,
+    "n": 1448,
+    "n_without_batch": 1448
+   },
+   {
+    "label": "2010s",
+    "from": 2010,
+    "to": 2019,
+    "pooled": false,
+    "n": 1245,
+    "n_without_batch": 1245
+   },
+   {
+    "label": "2020s",
+    "from": 2020,
+    "to": 2029,
+    "pooled": false,
+    "n": 485,
+    "n_without_batch": 485
+   }
+  ],
+  "series": {
+   "runs": [
+    {
+     "score": 0.7964,
+     "ci99": [
+      0.7159,
+      0.8633
+     ],
+     "mean": 16.6279,
+     "score_without_batch": 0.7964,
+     "ci99_without_batch": [
+      0.7186,
+      0.8631
+     ],
+     "mean_without_batch": 16.6279
+    },
+    {
+     "score": 0.672,
+     "ci99": [
+      0.6188,
+      0.73
+     ],
+     "mean": 13.621,
+     "score_without_batch": 0.672,
+     "ci99_without_batch": [
+      0.6221,
+      0.7316
+     ],
+     "mean_without_batch": 13.621
+    },
+    {
+     "score": 0.6495,
+     "ci99": [
+      0.5497,
+      0.7573
+     ],
+     "mean": 13.1765,
+     "score_without_batch": 0.6495,
+     "ci99_without_batch": [
+      0.5541,
+      0.7579
+     ],
+     "mean_without_batch": 13.1765
+    },
+    {
+     "score": 0.6764,
+     "ci99": [
+      0.6344,
+      0.7126
+     ],
+     "mean": 13.72,
+     "score_without_batch": 0.6764,
+     "ci99_without_batch": [
+      0.6375,
+      0.7145
+     ],
+     "mean_without_batch": 13.72
+    },
+    {
+     "score": 0.707,
+     "ci99": [
+      0.6778,
+      0.7387
+     ],
+     "mean": 14.4437,
+     "score_without_batch": 0.707,
+     "ci99_without_batch": [
+      0.678,
+      0.7403
+     ],
+     "mean_without_batch": 14.4437
+    },
+    {
+     "score": 0.7402,
+     "ci99": [
+      0.7137,
+      0.7711
+     ],
+     "mean": 15.0654,
+     "score_without_batch": 0.7402,
+     "ci99_without_batch": [
+      0.7142,
+      0.7701
+     ],
+     "mean_without_batch": 15.0654
+    },
+    {
+     "score": 0.8157,
+     "ci99": [
+      0.7264,
+      0.8847
+     ],
+     "mean": 17.638,
+     "score_without_batch": 0.7536,
+     "ci99_without_batch": [
+      0.7189,
+      0.7825
+     ],
+     "mean_without_batch": 15.6145
+    },
+    {
+     "score": 0.7706,
+     "ci99": [
+      0.7575,
+      0.7831
+     ],
+     "mean": 15.954,
+     "score_without_batch": 0.7706,
+     "ci99_without_batch": [
+      0.7578,
+      0.7839
+     ],
+     "mean_without_batch": 15.954
+    },
+    {
+     "score": 0.811,
+     "ci99": [
+      0.7924,
+      0.8281
+     ],
+     "mean": 17.3577,
+     "score_without_batch": 0.811,
+     "ci99_without_batch": [
+      0.7923,
+      0.8279
+     ],
+     "mean_without_batch": 17.3577
+    },
+    {
+     "score": 0.8504,
+     "ci99": [
+      0.827,
+      0.8703
+     ],
+     "mean": 19.1671,
+     "score_without_batch": 0.8504,
+     "ci99_without_batch": [
+      0.8274,
+      0.87
+     ],
+     "mean_without_batch": 19.1671
+    },
+    {
+     "score": 0.8245,
+     "ci99": [
+      0.7611,
+      0.8717
+     ],
+     "mean": 18.8247,
+     "score_without_batch": 0.8245,
+     "ci99_without_batch": [
+      0.7607,
+      0.871
+     ],
+     "mean_without_batch": 18.8247
+    }
+   ],
+   "runs_matched": [
+    {
+     "score": 0.8107,
+     "ci99": [
+      0.7285,
+      0.88
+     ],
+     "mean": 16.6279,
+     "score_without_batch": 0.8107,
+     "ci99_without_batch": [
+      0.7281,
+      0.8814
+     ],
+     "mean_without_batch": 16.6279
+    },
+    {
+     "score": 0.6823,
+     "ci99": [
+      0.6256,
+      0.7444
+     ],
+     "mean": 13.621,
+     "score_without_batch": 0.6823,
+     "ci99_without_batch": [
+      0.6247,
+      0.7462
+     ],
+     "mean_without_batch": 13.621
+    },
+    {
+     "score": 0.6549,
+     "ci99": [
+      0.5472,
+      0.7714
+     ],
+     "mean": 13.1765,
+     "score_without_batch": 0.6549,
+     "ci99_without_batch": [
+      0.5458,
+      0.7724
+     ],
+     "mean_without_batch": 13.1765
+    },
+    {
+     "score": 0.678,
+     "ci99": [
+      0.6362,
+      0.7191
+     ],
+     "mean": 13.72,
+     "score_without_batch": 0.678,
+     "ci99_without_batch": [
+      0.6363,
+      0.7211
+     ],
+     "mean_without_batch": 13.72
+    },
+    {
+     "score": 0.7184,
+     "ci99": [
+      0.6881,
+      0.7543
+     ],
+     "mean": 14.4437,
+     "score_without_batch": 0.7184,
+     "ci99_without_batch": [
+      0.6883,
+      0.7536
+     ],
+     "mean_without_batch": 14.4437
+    },
+    {
+     "score": 0.7584,
+     "ci99": [
+      0.7298,
+      0.7895
+     ],
+     "mean": 15.0654,
+     "score_without_batch": 0.7584,
+     "ci99_without_batch": [
+      0.7292,
+      0.7906
+     ],
+     "mean_without_batch": 15.0654
+    },
+    {
+     "score": 0.8262,
+     "ci99": [
+      0.7492,
+      0.8794
+     ],
+     "mean": 17.638,
+     "score_without_batch": 0.7775,
+     "ci99_without_batch": [
+      0.7436,
+      0.8051
+     ],
+     "mean_without_batch": 15.6145
+    },
+    {
+     "score": 0.7955,
+     "ci99": [
+      0.7826,
+      0.8079
+     ],
+     "mean": 15.954,
+     "score_without_batch": 0.7955,
+     "ci99_without_batch": [
+      0.783,
+      0.8079
+     ],
+     "mean_without_batch": 15.954
+    },
+    {
+     "score": 0.8301,
+     "ci99": [
+      0.8115,
+      0.8467
+     ],
+     "mean": 17.3577,
+     "score_without_batch": 0.8301,
+     "ci99_without_batch": [
+      0.8113,
+      0.8466
+     ],
+     "mean_without_batch": 17.3577
+    },
+    {
+     "score": 0.8642,
+     "ci99": [
+      0.8403,
+      0.8841
+     ],
+     "mean": 19.1671,
+     "score_without_batch": 0.8642,
+     "ci99_without_batch": [
+      0.8408,
+      0.8843
+     ],
+     "mean_without_batch": 19.1671
+    },
+    {
+     "score": 0.8374,
+     "ci99": [
+      0.7797,
+      0.8815
+     ],
+     "mean": 18.8247,
+     "score_without_batch": 0.8374,
+     "ci99_without_batch": [
+      0.7788,
+      0.8824
+     ],
+     "mean_without_batch": 18.8247
+    }
+   ],
+   "crus": [
+    {
+     "score": 0.6771,
+     "ci99": [
+      0.5953,
+      0.7529
+     ],
+     "mean": 6.3721,
+     "score_without_batch": 0.6771,
+     "ci99_without_batch": [
+      0.5951,
+      0.7544
+     ],
+     "mean_without_batch": 6.3721
+    },
+    {
+     "score": 0.6072,
+     "ci99": [
+      0.5325,
+      0.6764
+     ],
+     "mean": 5.7581,
+     "score_without_batch": 0.6072,
+     "ci99_without_batch": [
+      0.5329,
+      0.6748
+     ],
+     "mean_without_batch": 5.7581
+    },
+    {
+     "score": 0.6192,
+     "ci99": [
+      0.5518,
+      0.6932
+     ],
+     "mean": 5.8824,
+     "score_without_batch": 0.6192,
+     "ci99_without_batch": [
+      0.5528,
+      0.6903
+     ],
+     "mean_without_batch": 5.8824
+    },
+    {
+     "score": 0.6204,
+     "ci99": [
+      0.588,
+      0.6538
+     ],
+     "mean": 5.8756,
+     "score_without_batch": 0.6204,
+     "ci99_without_batch": [
+      0.5881,
+      0.6532
+     ],
+     "mean_without_batch": 5.8756
+    },
+    {
+     "score": 0.6553,
+     "ci99": [
+      0.6343,
+      0.6786
+     ],
+     "mean": 6.1592,
+     "score_without_batch": 0.6553,
+     "ci99_without_batch": [
+      0.6339,
+      0.6784
+     ],
+     "mean_without_batch": 6.1592
+    },
+    {
+     "score": 0.6868,
+     "ci99": [
+      0.6692,
+      0.7042
+     ],
+     "mean": 6.4065,
+     "score_without_batch": 0.6868,
+     "ci99_without_batch": [
+      0.6687,
+      0.7043
+     ],
+     "mean_without_batch": 6.4065
+    },
+    {
+     "score": 0.7489,
+     "ci99": [
+      0.6538,
+      0.8243
+     ],
+     "mean": 6.9213,
+     "score_without_batch": 0.6811,
+     "ci99_without_batch": [
+      0.6488,
+      0.7084
+     ],
+     "mean_without_batch": 6.3884
+    },
+    {
+     "score": 0.7232,
+     "ci99": [
+      0.7128,
+      0.734
+     ],
+     "mean": 6.7097,
+     "score_without_batch": 0.7232,
+     "ci99_without_batch": [
+      0.7129,
+      0.7338
+     ],
+     "mean_without_batch": 6.7097
+    },
+    {
+     "score": 0.7372,
+     "ci99": [
+      0.7183,
+      0.7542
+     ],
+     "mean": 6.8191,
+     "score_without_batch": 0.7372,
+     "ci99_without_batch": [
+      0.7188,
+      0.7539
+     ],
+     "mean_without_batch": 6.8191
+    },
+    {
+     "score": 0.7599,
+     "ci99": [
+      0.7378,
+      0.7794
+     ],
+     "mean": 7.0032,
+     "score_without_batch": 0.7599,
+     "ci99_without_batch": [
+      0.7387,
+      0.7791
+     ],
+     "mean_without_batch": 7.0032
+    },
+    {
+     "score": 0.7256,
+     "ci99": [
+      0.6704,
+      0.7675
+     ],
+     "mean": 6.7402,
+     "score_without_batch": 0.7256,
+     "ci99_without_batch": [
+      0.6698,
+      0.7694
+     ],
+     "mean_without_batch": 6.7402
+    }
+   ],
+   "crus_matched": [
+    {
+     "score": 0.7417,
+     "ci99": [
+      0.6488,
+      0.8268
+     ],
+     "mean": 6.3721,
+     "score_without_batch": 0.7417,
+     "ci99_without_batch": [
+      0.648,
+      0.8245
+     ],
+     "mean_without_batch": 6.3721
+    },
+    {
+     "score": 0.6744,
+     "ci99": [
+      0.586,
+      0.7531
+     ],
+     "mean": 5.7581,
+     "score_without_batch": 0.6744,
+     "ci99_without_batch": [
+      0.5875,
+      0.7558
+     ],
+     "mean_without_batch": 5.7581
+    },
+    {
+     "score": 0.6905,
+     "ci99": [
+      0.6077,
+      0.7737
+     ],
+     "mean": 5.8824,
+     "score_without_batch": 0.6905,
+     "ci99_without_batch": [
+      0.6069,
+      0.7754
+     ],
+     "mean_without_batch": 5.8824
+    },
+    {
+     "score": 0.6816,
+     "ci99": [
+      0.6453,
+      0.7184
+     ],
+     "mean": 5.8756,
+     "score_without_batch": 0.6816,
+     "ci99_without_batch": [
+      0.6416,
+      0.7179
+     ],
+     "mean_without_batch": 5.8756
+    },
+    {
+     "score": 0.7351,
+     "ci99": [
+      0.7111,
+      0.7626
+     ],
+     "mean": 6.1592,
+     "score_without_batch": 0.7351,
+     "ci99_without_batch": [
+      0.7106,
+      0.7614
+     ],
+     "mean_without_batch": 6.1592
+    },
+    {
+     "score": 0.7691,
+     "ci99": [
+      0.7479,
+      0.7901
+     ],
+     "mean": 6.4065,
+     "score_without_batch": 0.7691,
+     "ci99_without_batch": [
+      0.7481,
+      0.7911
+     ],
+     "mean_without_batch": 6.4065
+    },
+    {
+     "score": 0.7957,
+     "ci99": [
+      0.737,
+      0.8309
+     ],
+     "mean": 6.9213,
+     "score_without_batch": 0.7651,
+     "ci99_without_batch": [
+      0.7338,
+      0.7932
+     ],
+     "mean_without_batch": 6.3884
+    },
+    {
+     "score": 0.81,
+     "ci99": [
+      0.7994,
+      0.8206
+     ],
+     "mean": 6.7097,
+     "score_without_batch": 0.81,
+     "ci99_without_batch": [
+      0.7993,
+      0.8203
+     ],
+     "mean_without_batch": 6.7097
+    },
+    {
+     "score": 0.8118,
+     "ci99": [
+      0.7935,
+      0.8281
+     ],
+     "mean": 6.8191,
+     "score_without_batch": 0.8118,
+     "ci99_without_batch": [
+      0.7943,
+      0.8286
+     ],
+     "mean_without_batch": 6.8191
+    },
+    {
+     "score": 0.8279,
+     "ci99": [
+      0.806,
+      0.8472
+     ],
+     "mean": 7.0032,
+     "score_without_batch": 0.8279,
+     "ci99_without_batch": [
+      0.8062,
+      0.848
+     ],
+     "mean_without_batch": 7.0032
+    },
+    {
+     "score": 0.7914,
+     "ci99": [
+      0.7431,
+      0.8298
+     ],
+     "mean": 6.7402,
+     "score_without_batch": 0.7914,
+     "ci99_without_batch": [
+      0.7426,
+      0.8317
+     ],
+     "mean_without_batch": 6.7402
+    }
+   ],
+   "turns": [
+    {
+     "score": 0.1453,
+     "ci99": [
+      0.0795,
+      0.2227
+     ],
+     "mean": 160.2791,
+     "score_without_batch": 0.1453,
+     "ci99_without_batch": [
+      0.0774,
+      0.2232
+     ],
+     "mean_without_batch": 160.2791
+    },
+    {
+     "score": 0.1995,
+     "ci99": [
+      0.1202,
+      0.2832
+     ],
+     "mean": 165.1613,
+     "score_without_batch": 0.1995,
+     "ci99_without_batch": [
+      0.1232,
+      0.2843
+     ],
+     "mean_without_batch": 165.1613
+    },
+    {
+     "score": 0.1389,
+     "ci99": [
+      0.0762,
+      0.2259
+     ],
+     "mean": 161.7647,
+     "score_without_batch": 0.1389,
+     "ci99_without_batch": [
+      0.0764,
+      0.2222
+     ],
+     "mean_without_batch": 161.7647
+    },
+    {
+     "score": 0.1647,
+     "ci99": [
+      0.1326,
+      0.2
+     ],
+     "mean": 164.1956,
+     "score_without_batch": 0.1647,
+     "ci99_without_batch": [
+      0.1331,
+      0.1969
+     ],
+     "mean_without_batch": 164.1956
+    },
+    {
+     "score": 0.1774,
+     "ci99": [
+      0.1502,
+      0.2032
+     ],
+     "mean": 165.4862,
+     "score_without_batch": 0.1774,
+     "ci99_without_batch": [
+      0.1504,
+      0.2029
+     ],
+     "mean_without_batch": 165.4862
+    },
+    {
+     "score": 0.1943,
+     "ci99": [
+      0.1734,
+      0.2138
+     ],
+     "mean": 166.7817,
+     "score_without_batch": 0.1943,
+     "ci99_without_batch": [
+      0.1747,
+      0.2138
+     ],
+     "mean_without_batch": 166.7817
+    },
+    {
+     "score": 0.4476,
+     "ci99": [
+      0.1612,
+      0.7347
+     ],
+     "mean": 180.8693,
+     "score_without_batch": 0.1768,
+     "ci99_without_batch": [
+      0.1593,
+      0.1961
+     ],
+     "mean_without_batch": 165.49
+    },
+    {
+     "score": 0.1715,
+     "ci99": [
+      0.1603,
+      0.1828
+     ],
+     "mean": 165.0277,
+     "score_without_batch": 0.1715,
+     "ci99_without_batch": [
+      0.1607,
+      0.1826
+     ],
+     "mean_without_batch": 165.0277
+    },
+    {
+     "score": 0.2277,
+     "ci99": [
+      0.2124,
+      0.2436
+     ],
+     "mean": 167.7182,
+     "score_without_batch": 0.2277,
+     "ci99_without_batch": [
+      0.212,
+      0.2431
+     ],
+     "mean_without_batch": 167.7182
+    },
+    {
+     "score": 0.2393,
+     "ci99": [
+      0.2234,
+      0.2566
+     ],
+     "mean": 168.5558,
+     "score_without_batch": 0.2393,
+     "ci99_without_batch": [
+      0.2226,
+      0.2556
+     ],
+     "mean_without_batch": 168.5558
+    },
+    {
+     "score": 0.2784,
+     "ci99": [
+      0.2461,
+      0.3126
+     ],
+     "mean": 170.532,
+     "score_without_batch": 0.2784,
+     "ci99_without_batch": [
+      0.2461,
+      0.3128
+     ],
+     "mean_without_batch": 170.532
+    }
+   ],
+   "turns_matched": [
+    {
+     "score": 0.4329,
+     "ci99": [
+      0.3195,
+      0.5491
+     ],
+     "mean": 160.2791,
+     "score_without_batch": 0.4329,
+     "ci99_without_batch": [
+      0.3231,
+      0.5529
+     ],
+     "mean_without_batch": 160.2791
+    },
+    {
+     "score": 0.467,
+     "ci99": [
+      0.368,
+      0.5634
+     ],
+     "mean": 165.1613,
+     "score_without_batch": 0.467,
+     "ci99_without_batch": [
+      0.3684,
+      0.5587
+     ],
+     "mean_without_batch": 165.1613
+    },
+    {
+     "score": 0.4223,
+     "ci99": [
+      0.308,
+      0.5527
+     ],
+     "mean": 161.7647,
+     "score_without_batch": 0.4223,
+     "ci99_without_batch": [
+      0.3111,
+      0.5562
+     ],
+     "mean_without_batch": 161.7647
+    },
+    {
+     "score": 0.4814,
+     "ci99": [
+      0.4374,
+      0.5266
+     ],
+     "mean": 164.1956,
+     "score_without_batch": 0.4814,
+     "ci99_without_batch": [
+      0.4379,
+      0.5268
+     ],
+     "mean_without_batch": 164.1956
+    },
+    {
+     "score": 0.4539,
+     "ci99": [
+      0.4222,
+      0.4825
+     ],
+     "mean": 165.4862,
+     "score_without_batch": 0.4539,
+     "ci99_without_batch": [
+      0.4211,
+      0.4812
+     ],
+     "mean_without_batch": 165.4862
+    },
+    {
+     "score": 0.4871,
+     "ci99": [
+      0.4633,
+      0.5102
+     ],
+     "mean": 166.7817,
+     "score_without_batch": 0.4871,
+     "ci99_without_batch": [
+      0.4641,
+      0.5101
+     ],
+     "mean_without_batch": 166.7817
+    },
+    {
+     "score": 0.63,
+     "ci99": [
+      0.4321,
+      0.8172
+     ],
+     "mean": 180.8693,
+     "score_without_batch": 0.4528,
+     "ci99_without_batch": [
+      0.4294,
+      0.4771
+     ],
+     "mean_without_batch": 165.49
+    },
+    {
+     "score": 0.4446,
+     "ci99": [
+      0.429,
+      0.4599
+     ],
+     "mean": 165.0277,
+     "score_without_batch": 0.4446,
+     "ci99_without_batch": [
+      0.429,
+      0.4597
+     ],
+     "mean_without_batch": 165.0277
+    },
+    {
+     "score": 0.4818,
+     "ci99": [
+      0.4619,
+      0.5011
+     ],
+     "mean": 167.7182,
+     "score_without_batch": 0.4818,
+     "ci99_without_batch": [
+      0.4619,
+      0.5021
+     ],
+     "mean_without_batch": 167.7182
+    },
+    {
+     "score": 0.5,
+     "ci99": [
+      0.4795,
+      0.5199
+     ],
+     "mean": 168.5558,
+     "score_without_batch": 0.5,
+     "ci99_without_batch": [
+      0.4792,
+      0.5218
+     ],
+     "mean_without_batch": 168.5558
+    },
+    {
+     "score": 0.5376,
+     "ci99": [
+      0.5059,
+      0.5702
+     ],
+     "mean": 170.532,
+     "score_without_batch": 0.5376,
+     "ci99_without_batch": [
+      0.5072,
+      0.5685
+     ],
+     "mean_without_batch": 170.532
+    }
+   ],
+   "crus_5678": [
+    {
+     "score": 0.7787,
+     "ci99": [
+      0.679,
+      0.8594
+     ],
+     "mean": 4.5349,
+     "score_without_batch": 0.7787,
+     "ci99_without_batch": [
+      0.6811,
+      0.8646
+     ],
+     "mean_without_batch": 4.5349
+    },
+    {
+     "score": 0.6917,
+     "ci99": [
+      0.6189,
+      0.7676
+     ],
+     "mean": 3.6694,
+     "score_without_batch": 0.6917,
+     "ci99_without_batch": [
+      0.6198,
+      0.7668
+     ],
+     "mean_without_batch": 3.6694
+    },
+    {
+     "score": 0.7229,
+     "ci99": [
+      0.6448,
+      0.7991
+     ],
+     "mean": 3.7647,
+     "score_without_batch": 0.7229,
+     "ci99_without_batch": [
+      0.6481,
+      0.8044
+     ],
+     "mean_without_batch": 3.7647
+    },
+    {
+     "score": 0.7126,
+     "ci99": [
+      0.6747,
+      0.7528
+     ],
+     "mean": 3.8222,
+     "score_without_batch": 0.7126,
+     "ci99_without_batch": [
+      0.6734,
+      0.75
+     ],
+     "mean_without_batch": 3.8222
+    },
+    {
+     "score": 0.7562,
+     "ci99": [
+      0.7289,
+      0.7868
+     ],
+     "mean": 4.189,
+     "score_without_batch": 0.7562,
+     "ci99_without_batch": [
+      0.7307,
+      0.7864
+     ],
+     "mean_without_batch": 4.189
+    },
+    {
+     "score": 0.783,
+     "ci99": [
+      0.7567,
+      0.8111
+     ],
+     "mean": 4.2941,
+     "score_without_batch": 0.783,
+     "ci99_without_batch": [
+      0.7561,
+      0.8114
+     ],
+     "mean_without_batch": 4.2941
+    },
+    {
+     "score": 0.7916,
+     "ci99": [
+      0.7447,
+      0.817
+     ],
+     "mean": 4.298,
+     "score_without_batch": 0.7723,
+     "ci99_without_batch": [
+      0.7362,
+      0.8022
+     ],
+     "mean_without_batch": 4.2281
+    },
+    {
+     "score": 0.8043,
+     "ci99": [
+      0.7919,
+      0.8166
+     ],
+     "mean": 4.4521,
+     "score_without_batch": 0.8043,
+     "ci99_without_batch": [
+      0.792,
+      0.8165
+     ],
+     "mean_without_batch": 4.4521
+    },
+    {
+     "score": 0.8112,
+     "ci99": [
+      0.792,
+      0.828
+     ],
+     "mean": 4.6388,
+     "score_without_batch": 0.8112,
+     "ci99_without_batch": [
+      0.7932,
+      0.828
+     ],
+     "mean_without_batch": 4.6388
+    },
+    {
+     "score": 0.8421,
+     "ci99": [
+      0.8188,
+      0.862
+     ],
+     "mean": 5.1189,
+     "score_without_batch": 0.8421,
+     "ci99_without_batch": [
+      0.8185,
+      0.8616
+     ],
+     "mean_without_batch": 5.1189
+    },
+    {
+     "score": 0.8116,
+     "ci99": [
+      0.7542,
+      0.8568
+     ],
+     "mean": 4.9794,
+     "score_without_batch": 0.8116,
+     "ci99_without_batch": [
+      0.7536,
+      0.8573
+     ],
+     "mean_without_batch": 4.9794
+    }
+   ],
+   "crus_5678_matched": [
+    {
+     "score": 0.7385,
+     "ci99": [
+      0.6359,
+      0.8332
+     ],
+     "mean": 4.5349,
+     "score_without_batch": 0.7385,
+     "ci99_without_batch": [
+      0.6331,
+      0.8309
+     ],
+     "mean_without_batch": 4.5349
+    },
+    {
+     "score": 0.6261,
+     "ci99": [
+      0.5401,
+      0.7158
+     ],
+     "mean": 3.6694,
+     "score_without_batch": 0.6261,
+     "ci99_without_batch": [
+      0.5404,
+      0.7198
+     ],
+     "mean_without_batch": 3.6694
+    },
+    {
+     "score": 0.6517,
+     "ci99": [
+      0.5375,
+      0.7644
+     ],
+     "mean": 3.7647,
+     "score_without_batch": 0.6517,
+     "ci99_without_batch": [
+      0.5448,
+      0.7579
+     ],
+     "mean_without_batch": 3.7647
+    },
+    {
+     "score": 0.6352,
+     "ci99": [
+      0.5849,
+      0.6853
+     ],
+     "mean": 3.8222,
+     "score_without_batch": 0.6352,
+     "ci99_without_batch": [
+      0.5847,
+      0.6847
+     ],
+     "mean_without_batch": 3.8222
+    },
+    {
+     "score": 0.7133,
+     "ci99": [
+      0.6818,
+      0.7493
+     ],
+     "mean": 4.189,
+     "score_without_batch": 0.7133,
+     "ci99_without_batch": [
+      0.6821,
+      0.7486
+     ],
+     "mean_without_batch": 4.189
+    },
+    {
+     "score": 0.7531,
+     "ci99": [
+      0.7171,
+      0.7902
+     ],
+     "mean": 4.2941,
+     "score_without_batch": 0.7531,
+     "ci99_without_batch": [
+      0.7175,
+      0.7889
+     ],
+     "mean_without_batch": 4.2941
+    },
+    {
+     "score": 0.771,
+     "ci99": [
+      0.7289,
+      0.7931
+     ],
+     "mean": 4.298,
+     "score_without_batch": 0.7577,
+     "ci99_without_batch": [
+      0.7237,
+      0.7886
+     ],
+     "mean_without_batch": 4.2281
+    },
+    {
+     "score": 0.793,
+     "ci99": [
+      0.7789,
+      0.8067
+     ],
+     "mean": 4.4521,
+     "score_without_batch": 0.793,
+     "ci99_without_batch": [
+      0.779,
+      0.8071
+     ],
+     "mean_without_batch": 4.4521
+    },
+    {
+     "score": 0.7963,
+     "ci99": [
+      0.7761,
+      0.815
+     ],
+     "mean": 4.6388,
+     "score_without_batch": 0.7963,
+     "ci99_without_batch": [
+      0.7774,
+      0.8148
+     ],
+     "mean_without_batch": 4.6388
+    },
+    {
+     "score": 0.8267,
+     "ci99": [
+      0.8009,
+      0.8502
+     ],
+     "mean": 5.1189,
+     "score_without_batch": 0.8267,
+     "ci99_without_batch": [
+      0.8014,
+      0.8497
+     ],
+     "mean_without_batch": 5.1189
+    },
+    {
+     "score": 0.7982,
+     "ci99": [
+      0.7524,
+      0.8385
+     ],
+     "mean": 4.9794,
+     "score_without_batch": 0.7982,
+     "ci99_without_batch": [
+      0.7537,
+      0.8407
+     ],
+     "mean_without_batch": 4.9794
+    }
+   ],
+   "crus_no5678": [
+    {
+     "score": 0.3781,
+     "ci99": [
+      0.2696,
+      0.4873
+     ],
+     "mean": 1.8372,
+     "score_without_batch": 0.3781,
+     "ci99_without_batch": [
+      0.2709,
+      0.4939
+     ],
+     "mean_without_batch": 1.8372
+    },
+    {
+     "score": 0.4314,
+     "ci99": [
+      0.382,
+      0.4846
+     ],
+     "mean": 2.0887,
+     "score_without_batch": 0.4314,
+     "ci99_without_batch": [
+      0.3795,
+      0.4839
+     ],
+     "mean_without_batch": 2.0887
+    },
+    {
+     "score": 0.4296,
+     "ci99": [
+      0.3442,
+      0.5227
+     ],
+     "mean": 2.1176,
+     "score_without_batch": 0.4296,
+     "ci99_without_batch": [
+      0.3442,
+      0.5223
+     ],
+     "mean_without_batch": 2.1176
+    },
+    {
+     "score": 0.4199,
+     "ci99": [
+      0.3804,
+      0.4574
+     ],
+     "mean": 2.0533,
+     "score_without_batch": 0.4199,
+     "ci99_without_batch": [
+      0.3818,
+      0.4597
+     ],
+     "mean_without_batch": 2.0533
+    },
+    {
+     "score": 0.3981,
+     "ci99": [
+      0.3676,
+      0.4268
+     ],
+     "mean": 1.9703,
+     "score_without_batch": 0.3981,
+     "ci99_without_batch": [
+      0.3674,
+      0.4262
+     ],
+     "mean_without_batch": 1.9703
+    },
+    {
+     "score": 0.4288,
+     "ci99": [
+      0.3907,
+      0.4618
+     ],
+     "mean": 2.1124,
+     "score_without_batch": 0.4288,
+     "ci99_without_batch": [
+      0.3918,
+      0.4607
+     ],
+     "mean_without_batch": 2.1124
+    },
+    {
+     "score": 0.5294,
+     "ci99": [
+      0.4169,
+      0.625
+     ],
+     "mean": 2.6233,
+     "score_without_batch": 0.4395,
+     "ci99_without_batch": [
+      0.4122,
+      0.4641
+     ],
+     "mean_without_batch": 2.1604
+    },
+    {
+     "score": 0.4598,
+     "ci99": [
+      0.4449,
+      0.4739
+     ],
+     "mean": 2.2576,
+     "score_without_batch": 0.4598,
+     "ci99_without_batch": [
+      0.4449,
+      0.4743
+     ],
+     "mean_without_batch": 2.2576
+    },
+    {
+     "score": 0.4467,
+     "ci99": [
+      0.4302,
+      0.4627
+     ],
+     "mean": 2.1802,
+     "score_without_batch": 0.4467,
+     "ci99_without_batch": [
+      0.4307,
+      0.4629
+     ],
+     "mean_without_batch": 2.1802
+    },
+    {
+     "score": 0.3879,
+     "ci99": [
+      0.3705,
+      0.4043
+     ],
+     "mean": 1.8843,
+     "score_without_batch": 0.3879,
+     "ci99_without_batch": [
+      0.3697,
+      0.4052
+     ],
+     "mean_without_batch": 1.8843
+    },
+    {
+     "score": 0.362,
+     "ci99": [
+      0.3335,
+      0.3899
+     ],
+     "mean": 1.7608,
+     "score_without_batch": 0.362,
+     "ci99_without_batch": [
+      0.3353,
+      0.3896
+     ],
+     "mean_without_batch": 1.7608
+    }
+   ],
+   "crus_no5678_matched": [
+    {
+     "score": 0.5006,
+     "ci99": [
+      0.3864,
+      0.6146
+     ],
+     "mean": 1.8372,
+     "score_without_batch": 0.5006,
+     "ci99_without_batch": [
+      0.3801,
+      0.6147
+     ],
+     "mean_without_batch": 1.8372
+    },
+    {
+     "score": 0.5758,
+     "ci99": [
+      0.5163,
+      0.6377
+     ],
+     "mean": 2.0887,
+     "score_without_batch": 0.5758,
+     "ci99_without_batch": [
+      0.5155,
+      0.6356
+     ],
+     "mean_without_batch": 2.0887
+    },
+    {
+     "score": 0.5857,
+     "ci99": [
+      0.4929,
+      0.6769
+     ],
+     "mean": 2.1176,
+     "score_without_batch": 0.5857,
+     "ci99_without_batch": [
+      0.49,
+      0.6863
+     ],
+     "mean_without_batch": 2.1176
+    },
+    {
+     "score": 0.5677,
+     "ci99": [
+      0.5243,
+      0.61
+     ],
+     "mean": 2.0533,
+     "score_without_batch": 0.5677,
+     "ci99_without_batch": [
+      0.5217,
+      0.6105
+     ],
+     "mean_without_batch": 2.0533
+    },
+    {
+     "score": 0.5276,
+     "ci99": [
+      0.4958,
+      0.5589
+     ],
+     "mean": 1.9703,
+     "score_without_batch": 0.5276,
+     "ci99_without_batch": [
+      0.4938,
+      0.5594
+     ],
+     "mean_without_batch": 1.9703
+    },
+    {
+     "score": 0.5598,
+     "ci99": [
+      0.5164,
+      0.5962
+     ],
+     "mean": 2.1124,
+     "score_without_batch": 0.5598,
+     "ci99_without_batch": [
+      0.5201,
+      0.5958
+     ],
+     "mean_without_batch": 2.1124
+    },
+    {
+     "score": 0.5997,
+     "ci99": [
+      0.5414,
+      0.6376
+     ],
+     "mean": 2.6233,
+     "score_without_batch": 0.5668,
+     "ci99_without_batch": [
+      0.5349,
+      0.5949
+     ],
+     "mean_without_batch": 2.1604
+    },
+    {
+     "score": 0.5899,
+     "ci99": [
+      0.5751,
+      0.6051
+     ],
+     "mean": 2.2576,
+     "score_without_batch": 0.5899,
+     "ci99_without_batch": [
+      0.574,
+      0.6044
+     ],
+     "mean_without_batch": 2.2576
+    },
+    {
+     "score": 0.5711,
+     "ci99": [
+      0.5536,
+      0.5884
+     ],
+     "mean": 2.1802,
+     "score_without_batch": 0.5711,
+     "ci99_without_batch": [
+      0.5537,
+      0.5887
+     ],
+     "mean_without_batch": 2.1802
+    },
+    {
+     "score": 0.5044,
+     "ci99": [
+      0.4847,
+      0.5237
+     ],
+     "mean": 1.8843,
+     "score_without_batch": 0.5044,
+     "ci99_without_batch": [
+      0.4844,
+      0.523
+     ],
+     "mean_without_batch": 1.8843
+    },
+    {
+     "score": 0.4794,
+     "ci99": [
+      0.4478,
+      0.5122
+     ],
+     "mean": 1.7608,
+     "score_without_batch": 0.4794,
+     "ci99_without_batch": [
+      0.4477,
+      0.5147
+     ],
+     "mean_without_batch": 1.7608
+    }
+   ]
+  },
+  "note": "Methods are placed by the date of their earliest recorded performance; undated methods are left out. \"_matched\" series compare each method only with possible methods of its design class (places, 78-place changes, lead-end change, right-place)."
+ },
+ "era_change": {
+  "runs": {
+   "before1970": {
+    "score": 0.6966,
+    "ci99": [
+     0.6758,
+     0.7173
+    ],
+    "n": 897,
+    "mean": 14.2051
+   },
+   "from1970": {
+    "score": 0.8031,
+    "ci99": [
+     0.7843,
+     0.8312
+    ],
+    "n": 7031,
+    "mean": 17.2726
+   },
+   "from1970_without_batch": {
+    "score": 0.7926,
+    "ci99": [
+     0.7822,
+     0.8014
+    ],
+    "n": 6535,
+    "mean": 16.934
+   },
+   "difference": 0.1065,
+   "ci99_difference": [
+    0.0745,
+    0.1397
+   ],
+   "direction": "rose",
+   "difference_without_batch": 0.096,
+   "ci99_difference_without_batch": [
+    0.0732,
+    0.1187
+   ],
+   "direction_without_batch": "rose"
+  },
+  "crus": {
+   "before1970": {
+    "score": 0.6396,
+    "ci99": [
+     0.6204,
+     0.6575
+    ],
+    "n": 897,
+    "mean": 6.0323
+   },
+   "from1970": {
+    "score": 0.7343,
+    "ci99": [
+     0.715,
+     0.7662
+    ],
+    "n": 7031,
+    "mean": 6.7985
+   },
+   "from1970_without_batch": {
+    "score": 0.7227,
+    "ci99": [
+     0.7144,
+     0.7315
+    ],
+    "n": 6535,
+    "mean": 6.7073
+   },
+   "difference": 0.0947,
+   "ci99_difference": [
+    0.0652,
+    0.1299
+   ],
+   "direction": "rose",
+   "difference_without_batch": 0.0832,
+   "ci99_difference_without_batch": [
+    0.063,
+    0.1048
+   ],
+   "direction_without_batch": "rose"
+  },
+  "turns": {
+   "before1970": {
+    "score": 0.1743,
+    "ci99": [
+     0.1535,
+     0.1966
+    ],
+    "n": 897,
+    "mean": 164.7269
+   },
+   "from1970": {
+    "score": 0.2638,
+    "ci99": [
+     0.2022,
+     0.3949
+    ],
+    "n": 7031,
+    "mean": 170.1567
+   },
+   "from1970_without_batch": {
+    "score": 0.2083,
+    "ci99": [
+     0.2008,
+     0.2156
+    ],
+    "n": 6535,
+    "mean": 166.9809
+   },
+   "difference": 0.0896,
+   "ci99_difference": [
+    0.0128,
+    0.2373
+   ],
+   "direction": "rose",
+   "difference_without_batch": 0.034,
+   "ci99_difference_without_batch": [
+    0.0117,
+    0.0555
+   ],
+   "direction_without_batch": "rose"
+  },
+  "crus_5678": {
+   "before1970": {
+    "score": 0.7362,
+    "ci99": [
+     0.7131,
+     0.759
+    ],
+    "n": 897,
+    "mean": 4.0256
+   },
+   "from1970": {
+    "score": 0.8079,
+    "ci99": [
+     0.7976,
+     0.817
+    ],
+    "n": 7031,
+    "mean": 4.5949
+   },
+   "from1970_without_batch": {
+    "score": 0.8062,
+    "ci99": [
+     0.7962,
+     0.8155
+    ],
+    "n": 6535,
+    "mean": 4.6067
+   },
+   "difference": 0.0717,
+   "ci99_difference": [
+    0.0467,
+    0.0958
+   ],
+   "direction": "rose",
+   "difference_without_batch": 0.07,
+   "ci99_difference_without_batch": [
+    0.045,
+    0.0937
+   ],
+   "direction_without_batch": "rose"
+  },
+  "crus_no5678": {
+   "before1970": {
+    "score": 0.4084,
+    "ci99": [
+     0.3881,
+     0.4288
+    ],
+    "n": 897,
+    "mean": 2.0067
+   },
+   "from1970": {
+    "score": 0.4491,
+    "ci99": [
+     0.4214,
+     0.4974
+    ],
+    "n": 7031,
+    "mean": 2.2035
+   },
+   "from1970_without_batch": {
+    "score": 0.4292,
+    "ci99": [
+     0.4207,
+     0.4378
+    ],
+    "n": 6535,
+    "mean": 2.1005
+   },
+   "difference": 0.0407,
+   "ci99_difference": [
+    0.0018,
+    0.0961
+   ],
+   "direction": "rose",
+   "difference_without_batch": 0.0208,
+   "ci99_difference_without_batch": [
+    -0.0021,
+    0.0429
+   ],
+   "direction_without_batch": "no clear change"
+  },
+  "note": "difference = score from 1970 minus score before 1970; direction is \"rose\" or \"fell\" only when the whole 99% interval of the difference is above or below 0."
+ },
+ "tradeoff": {
+  "space": {
+   "n": 501783677,
+   "exact": true,
+   "corr_runs_turns": 0.3545,
+   "mean_runs": 10.5727,
+   "mean_turns": 180.6273,
+   "more_runs_fewer_turns_count": 63645656,
+   "quadrants": {
+    "more_runs_fewer_turns": 0.1268,
+    "more_runs_not_fewer_turns": 0.3066,
+    "not_more_runs_fewer_turns": 0.2814,
+    "neither": 0.2852
+   }
+  },
+  "sample": {
+   "n": 300000,
+   "corr_runs_turns": 0.3534,
+   "corr_runs_crus": 0.6247,
+   "corr_crus_turns": 0.3621,
+   "mean_runs": 10.5777,
+   "mean_turns": 180.6315,
+   "quadrants": {
+    "more_runs_fewer_turns": 0.1264,
+    "more_runs_not_fewer_turns": 0.3067,
+    "not_more_runs_fewer_turns": 0.2812,
+    "neither": 0.2857
+   },
+   "exact": false,
+   "seed": 20150430,
+   "note": "A uniform draw of 300000 methods, kept as a check on the exact figures and for the correlations with roll-ups."
+  },
+  "named": {
+   "all": {
+    "n": 7941,
+    "corr_runs_turns": 0.2588,
+    "corr_runs_crus": 0.5904,
+    "corr_crus_turns": 0.2802,
+    "mean_runs": 16.9238,
+    "mean_turns": 169.5469,
+    "quadrants": {
+     "more_runs_fewer_turns": 0.6561,
+     "more_runs_not_fewer_turns": 0.191,
+     "not_more_runs_fewer_turns": 0.1277,
+     "neither": 0.0252
+    }
+   },
+   "without_batch": {
+    "n": 7445,
+    "corr_runs_turns": 0.1521,
+    "corr_runs_crus": 0.5771,
+    "corr_crus_turns": 0.1754,
+    "mean_runs": 16.6034,
+    "mean_turns": 166.7186,
+    "quadrants": {
+     "more_runs_fewer_turns": 0.6998,
+     "more_runs_not_fewer_turns": 0.1371,
+     "not_more_runs_fewer_turns": 0.1362,
+     "neither": 0.0269
+    }
+   },
+   "from1970": {
+    "n": 7031,
+    "corr_runs_turns": 0.2626,
+    "corr_runs_crus": 0.5788,
+    "corr_crus_turns": 0.2891,
+    "mean_runs": 17.2726,
+    "mean_turns": 170.1567,
+    "quadrants": {
+     "more_runs_fewer_turns": 0.6606,
+     "more_runs_not_fewer_turns": 0.2042,
+     "not_more_runs_fewer_turns": 0.1118,
+     "neither": 0.0233
+    }
+   },
+   "from1970_without_batch": {
+    "n": 6535,
+    "corr_runs_turns": 0.157,
+    "corr_runs_crus": 0.5658,
+    "corr_crus_turns": 0.1847,
+    "mean_runs": 16.934,
+    "mean_turns": 166.9809,
+    "quadrants": {
+     "more_runs_fewer_turns": 0.7108,
+     "more_runs_not_fewer_turns": 0.1438,
+     "not_more_runs_fewer_turns": 0.1203,
+     "neither": 0.0251
+    }
+   },
+   "before1970": {
+    "n": 897,
+    "corr_runs_turns": 0.0371,
+    "corr_runs_crus": 0.5751,
+    "corr_crus_turns": 0.0503,
+    "mean_runs": 14.2051,
+    "mean_turns": 164.7269,
+    "quadrants": {
+     "more_runs_fewer_turns": 0.6243,
+     "more_runs_not_fewer_turns": 0.0858,
+     "not_more_runs_fewer_turns": 0.2508,
+     "neither": 0.039
+    }
+   }
+  },
+  "median_runs": 10,
+  "median_turns": 180,
+  "grid": {
+   "columns": [
+    "runs_from",
+    "turns_from",
+    "possible",
+    "named",
+    "named_without_batch"
+   ],
+   "runs_step": 2,
+   "turns_step": 8,
+   "cells": [
+    [
+     3,
+     108,
+     10,
+     null,
+     null
+    ],
+    [
+     3,
+     116,
+     246,
+     null,
+     null
+    ],
+    [
+     3,
+     124,
+     3186,
+     0,
+     0
+    ],
+    [
+     3,
+     132,
+     28296,
+     1,
+     1
+    ],
+    [
+     3,
+     140,
+     191802,
+     0,
+     0
+    ],
+    [
+     3,
+     148,
+     998970,
+     3,
+     3
+    ],
+    [
+     3,
+     156,
+     3854520,
+     10,
+     10
+    ],
+    [
+     3,
+     164,
+     10452449,
+     12,
+     12
+    ],
+    [
+     3,
+     172,
+     18628313,
+     7,
+     7
+    ],
+    [
+     3,
+     180,
+     19765128,
+     5,
+     5
+    ],
+    [
+     3,
+     188,
+     11474524,
+     3,
+     3
+    ],
+    [
+     3,
+     196,
+     2625663,
+     0,
+     0
+    ],
+    [
+     3,
+     204,
+     124562,
+     0,
+     0
+    ],
+    [
+     5,
+     100,
+     3,
+     null,
+     null
+    ],
+    [
+     5,
+     108,
+     65,
+     null,
+     null
+    ],
+    [
+     5,
+     116,
+     846,
+     null,
+     null
+    ],
+    [
+     5,
+     124,
+     9386,
+     0,
+     0
+    ],
+    [
+     5,
+     132,
+     69112,
+     0,
+     0
+    ],
+    [
+     5,
+     140,
+     401126,
+     4,
+     4
+    ],
+    [
+     5,
+     148,
+     1728190,
+     19,
+     19
+    ],
+    [
+     5,
+     156,
+     5442645,
+     51,
+     51
+    ],
+    [
+     5,
+     164,
+     12456301,
+     64,
+     64
+    ],
+    [
+     5,
+     172,
+     19530640,
+     65,
+     65
+    ],
+    [
+     5,
+     180,
+     19945196,
+     47,
+     47
+    ],
+    [
+     5,
+     188,
+     11619918,
+     11,
+     11
+    ],
+    [
+     5,
+     196,
+     2877737,
+     0,
+     0
+    ],
+    [
+     5,
+     204,
+     234005,
+     0,
+     0
+    ],
+    [
+     5,
+     212,
+     704,
+     null,
+     null
+    ],
+    [
+     7,
+     108,
+     16,
+     null,
+     null
+    ],
+    [
+     7,
+     116,
+     393,
+     null,
+     null
+    ],
+    [
+     7,
+     124,
+     5264,
+     1,
+     1
+    ],
+    [
+     7,
+     132,
+     43408,
+     2,
+     2
+    ],
+    [
+     7,
+     140,
+     271194,
+     19,
+     19
+    ],
+    [
+     7,
+     148,
+     1266436,
+     33,
+     33
+    ],
+    [
+     7,
+     156,
+     4464454,
+     66,
+     66
+    ],
+    [
+     7,
+     164,
+     11274531,
+     83,
+     83
+    ],
+    [
+     7,
+     172,
+     19219639,
+     36,
+     36
+    ],
+    [
+     7,
+     180,
+     20537214,
+     20,
+     20
+    ],
+    [
+     7,
+     188,
+     12604913,
+     1,
+     1
+    ],
+    [
+     7,
+     196,
+     3531921,
+     1,
+     1
+    ],
+    [
+     7,
+     204,
+     428169,
+     0,
+     0
+    ],
+    [
+     7,
+     212,
+     6578,
+     0,
+     0
+    ],
+    [
+     9,
+     100,
+     11,
+     null,
+     null
+    ],
+    [
+     9,
+     108,
+     238,
+     null,
+     null
+    ],
+    [
+     9,
+     116,
+     1829,
+     0,
+     0
+    ],
+    [
+     9,
+     124,
+     12985,
+     4,
+     4
+    ],
+    [
+     9,
+     132,
+     70687,
+     8,
+     8
+    ],
+    [
+     9,
+     140,
+     326109,
+     25,
+     25
+    ],
+    [
+     9,
+     148,
+     1252303,
+     75,
+     75
+    ],
+    [
+     9,
+     156,
+     3847855,
+     116,
+     116
+    ],
+    [
+     9,
+     164,
+     9379678,
+     179,
+     179
+    ],
+    [
+     9,
+     172,
+     15950461,
+     131,
+     131
+    ],
+    [
+     9,
+     180,
+     18539855,
+     101,
+     101
+    ],
+    [
+     9,
+     188,
+     12905414,
+     11,
+     11
+    ],
+    [
+     9,
+     196,
+     4939744,
+     0,
+     0
+    ],
+    [
+     9,
+     204,
+     896194,
+     0,
+     0
+    ],
+    [
+     9,
+     212,
+     33242,
+     0,
+     0
+    ],
+    [
+     11,
+     108,
+     33,
+     null,
+     null
+    ],
+    [
+     11,
+     116,
+     522,
+     null,
+     null
+    ],
+    [
+     11,
+     124,
+     5258,
+     1,
+     1
+    ],
+    [
+     11,
+     132,
+     36967,
+     5,
+     5
+    ],
+    [
+     11,
+     140,
+     204365,
+     20,
+     20
+    ],
+    [
+     11,
+     148,
+     840500,
+     86,
+     86
+    ],
+    [
+     11,
+     156,
+     2763539,
+     128,
+     128
+    ],
+    [
+     11,
+     164,
+     6837745,
+     183,
+     183
+    ],
+    [
+     11,
+     172,
+     12290278,
+     125,
+     125
+    ],
+    [
+     11,
+     180,
+     15133955,
+     71,
+     71
+    ],
+    [
+     11,
+     188,
+     12316164,
+     18,
+     18
+    ],
+    [
+     11,
+     196,
+     5971565,
+     1,
+     1
+    ],
+    [
+     11,
+     204,
+     1513302,
+     0,
+     0
+    ],
+    [
+     11,
+     212,
+     111218,
+     0,
+     0
+    ],
+    [
+     13,
+     108,
+     14,
+     null,
+     null
+    ],
+    [
+     13,
+     116,
+     256,
+     null,
+     null
+    ],
+    [
+     13,
+     124,
+     2609,
+     1,
+     1
+    ],
+    [
+     13,
+     132,
+     19969,
+     10,
+     10
+    ],
+    [
+     13,
+     140,
+     119540,
+     25,
+     25
+    ],
+    [
+     13,
+     148,
+     537540,
+     89,
+     89
+    ],
+    [
+     13,
+     156,
+     1849930,
+     167,
+     167
+    ],
+    [
+     13,
+     164,
+     4710120,
+     169,
+     169
+    ],
+    [
+     13,
+     172,
+     8925441,
+     141,
+     141
+    ],
+    [
+     13,
+     180,
+     12037506,
+     102,
+     102
+    ],
+    [
+     13,
+     188,
+     11140258,
+     17,
+     17
+    ],
+    [
+     13,
+     196,
+     6454409,
+     2,
+     2
+    ],
+    [
+     13,
+     204,
+     2233651,
+     0,
+     0
+    ],
+    [
+     13,
+     212,
+     269982,
+     2,
+     0
+    ],
+    [
+     15,
+     100,
+     1,
+     null,
+     null
+    ],
+    [
+     15,
+     108,
+     17,
+     null,
+     null
+    ],
+    [
+     15,
+     116,
+     176,
+     null,
+     null
+    ],
+    [
+     15,
+     124,
+     1856,
+     0,
+     0
+    ],
+    [
+     15,
+     132,
+     14381,
+     5,
+     5
+    ],
+    [
+     15,
+     140,
+     86642,
+     45,
+     45
+    ],
+    [
+     15,
+     148,
+     357422,
+     159,
+     159
+    ],
+    [
+     15,
+     156,
+     1215526,
+     259,
+     259
+    ],
+    [
+     15,
+     164,
+     2998812,
+     349,
+     349
+    ],
+    [
+     15,
+     172,
+     6058470,
+     155,
+     155
+    ],
+    [
+     15,
+     180,
+     8884833,
+     114,
+     114
+    ],
+    [
+     15,
+     188,
+     9115246,
+     12,
+     12
+    ],
+    [
+     15,
+     196,
+     6068641,
+     2,
+     2
+    ],
+    [
+     15,
+     204,
+     2612230,
+     1,
+     1
+    ],
+    [
+     15,
+     212,
+     499479,
+     54,
+     0
+    ],
+    [
+     17,
+     108,
+     3,
+     null,
+     null
+    ],
+    [
+     17,
+     116,
+     53,
+     null,
+     null
+    ],
+    [
+     17,
+     124,
+     638,
+     null,
+     null
+    ],
+    [
+     17,
+     132,
+     5479,
+     5,
+     5
+    ],
+    [
+     17,
+     140,
+     36157,
+     24,
+     24
+    ],
+    [
+     17,
+     148,
+     176832,
+     87,
+     87
+    ],
+    [
+     17,
+     156,
+     667644,
+     189,
+     189
+    ],
+    [
+     17,
+     164,
+     1769788,
+     277,
+     277
+    ],
+    [
+     17,
+     172,
+     3887766,
+     184,
+     184
+    ],
+    [
+     17,
+     180,
+     6086955,
+     108,
+     108
+    ],
+    [
+     17,
+     188,
+     6811463,
+     33,
+     33
+    ],
+    [
+     17,
+     196,
+     5171722,
+     9,
+     9
+    ],
+    [
+     17,
+     204,
+     2638808,
+     0,
+     0
+    ],
+    [
+     17,
+     212,
+     711710,
+     46,
+     0
+    ],
+    [
+     19,
+     116,
+     15,
+     null,
+     null
+    ],
+    [
+     19,
+     124,
+     283,
+     null,
+     null
+    ],
+    [
+     19,
+     132,
+     2704,
+     8,
+     8
+    ],
+    [
+     19,
+     140,
+     16262,
+     25,
+     25
+    ],
+    [
+     19,
+     148,
+     83594,
+     82,
+     82
+    ],
+    [
+     19,
+     156,
+     344597,
+     160,
+     160
+    ],
+    [
+     19,
+     164,
+     957371,
+     307,
+     307
+    ],
+    [
+     19,
+     172,
+     2277010,
+     189,
+     189
+    ],
+    [
+     19,
+     180,
+     3792036,
+     146,
+     146
+    ],
+    [
+     19,
+     188,
+     4639161,
+     24,
+     24
+    ],
+    [
+     19,
+     196,
+     4033063,
+     7,
+     7
+    ],
+    [
+     19,
+     204,
+     2295093,
+     2,
+     2
+    ],
+    [
+     19,
+     212,
+     805957,
+     150,
+     7
+    ],
+    [
+     21,
+     116,
+     2,
+     null,
+     null
+    ],
+    [
+     21,
+     124,
+     49,
+     null,
+     null
+    ],
+    [
+     21,
+     132,
+     785,
+     null,
+     null
+    ],
+    [
+     21,
+     140,
+     5963,
+     6,
+     6
+    ],
+    [
+     21,
+     148,
+     36536,
+     36,
+     36
+    ],
+    [
+     21,
+     156,
+     160580,
+     150,
+     150
+    ],
+    [
+     21,
+     164,
+     485013,
+     281,
+     281
+    ],
+    [
+     21,
+     172,
+     1233614,
+     235,
+     235
+    ],
+    [
+     21,
+     180,
+     2197005,
+     98,
+     98
+    ],
+    [
+     21,
+     188,
+     2967028,
+     18,
+     18
+    ],
+    [
+     21,
+     196,
+     2876380,
+     1,
+     1
+    ],
+    [
+     21,
+     204,
+     1722882,
+     0,
+     0
+    ],
+    [
+     21,
+     212,
+     714604,
+     70,
+     0
+    ],
+    [
+     23,
+     124,
+     9,
+     null,
+     null
+    ],
+    [
+     23,
+     132,
+     287,
+     null,
+     null
+    ],
+    [
+     23,
+     140,
+     2377,
+     8,
+     8
+    ],
+    [
+     23,
+     148,
+     13988,
+     12,
+     12
+    ],
+    [
+     23,
+     156,
+     67799,
+     69,
+     69
+    ],
+    [
+     23,
+     164,
+     225910,
+     134,
+     134
+    ],
+    [
+     23,
+     172,
+     620155,
+     107,
+     107
+    ],
+    [
+     23,
+     180,
+     1208883,
+     71,
+     71
+    ],
+    [
+     23,
+     188,
+     1765070,
+     13,
+     13
+    ],
+    [
+     23,
+     196,
+     1826482,
+     0,
+     0
+    ],
+    [
+     23,
+     204,
+     1094999,
+     0,
+     0
+    ],
+    [
+     23,
+     212,
+     509938,
+     87,
+     0
+    ],
+    [
+     25,
+     124,
+     8,
+     null,
+     null
+    ],
+    [
+     25,
+     132,
+     106,
+     null,
+     null
+    ],
+    [
+     25,
+     140,
+     811,
+     null,
+     null
+    ],
+    [
+     25,
+     148,
+     5092,
+     13,
+     13
+    ],
+    [
+     25,
+     156,
+     27210,
+     51,
+     51
+    ],
+    [
+     25,
+     164,
+     101250,
+     82,
+     82
+    ],
+    [
+     25,
+     172,
+     290338,
+     96,
+     96
+    ],
+    [
+     25,
+     180,
+     610655,
+     53,
+     53
+    ],
+    [
+     25,
+     188,
+     936245,
+     10,
+     10
+    ],
+    [
+     25,
+     196,
+     990554,
+     0,
+     0
+    ],
+    [
+     25,
+     204,
+     576042,
+     0,
+     0
+    ],
+    [
+     25,
+     212,
+     288840,
+     50,
+     0
+    ],
+    [
+     27,
+     124,
+     1,
+     null,
+     null
+    ],
+    [
+     27,
+     132,
+     30,
+     null,
+     null
+    ],
+    [
+     27,
+     140,
+     303,
+     null,
+     null
+    ],
+    [
+     27,
+     148,
+     1669,
+     5,
+     5
+    ],
+    [
+     27,
+     156,
+     10624,
+     19,
+     19
+    ],
+    [
+     27,
+     164,
+     41578,
+     48,
+     48
+    ],
+    [
+     27,
+     172,
+     122102,
+     55,
+     55
+    ],
+    [
+     27,
+     180,
+     270369,
+     24,
+     24
+    ],
+    [
+     27,
+     188,
+     424216,
+     13,
+     13
+    ],
+    [
+     27,
+     196,
+     441941,
+     0,
+     0
+    ],
+    [
+     27,
+     204,
+     246494,
+     3,
+     3
+    ],
+    [
+     27,
+     212,
+     131264,
+     28,
+     0
+    ],
+    [
+     29,
+     132,
+     11,
+     null,
+     null
+    ],
+    [
+     29,
+     140,
+     109,
+     null,
+     null
+    ],
+    [
+     29,
+     148,
+     469,
+     null,
+     null
+    ],
+    [
+     29,
+     156,
+     3990,
+     4,
+     4
+    ],
+    [
+     29,
+     164,
+     15270,
+     25,
+     25
+    ],
+    [
+     29,
+     172,
+     44191,
+     45,
+     45
+    ],
+    [
+     29,
+     180,
+     98492,
+     10,
+     10
+    ],
+    [
+     29,
+     188,
+     154601,
+     4,
+     4
+    ],
+    [
+     29,
+     196,
+     156117,
+     0,
+     0
+    ],
+    [
+     29,
+     204,
+     82798,
+     0,
+     0
+    ],
+    [
+     29,
+     212,
+     46004,
+     12,
+     0
+    ],
+    [
+     31,
+     132,
+     2,
+     null,
+     null
+    ],
+    [
+     31,
+     140,
+     26,
+     null,
+     null
+    ],
+    [
+     31,
+     148,
+     82,
+     null,
+     null
+    ],
+    [
+     31,
+     156,
+     1275,
+     6,
+     6
+    ],
+    [
+     31,
+     164,
+     4667,
+     8,
+     8
+    ],
+    [
+     31,
+     172,
+     12717,
+     12,
+     12
+    ],
+    [
+     31,
+     180,
+     28740,
+     7,
+     7
+    ],
+    [
+     31,
+     188,
+     43326,
+     8,
+     8
+    ],
+    [
+     31,
+     196,
+     41737,
+     5,
+     5
+    ],
+    [
+     31,
+     204,
+     20870,
+     0,
+     0
+    ],
+    [
+     31,
+     212,
+     12200,
+     4,
+     0
+    ],
+    [
+     33,
+     140,
+     1,
+     null,
+     null
+    ],
+    [
+     33,
+     148,
+     16,
+     null,
+     null
+    ],
+    [
+     33,
+     156,
+     341,
+     null,
+     null
+    ],
+    [
+     33,
+     164,
+     986,
+     null,
+     null
+    ],
+    [
+     33,
+     172,
+     2678,
+     7,
+     7
+    ],
+    [
+     33,
+     180,
+     5976,
+     1,
+     1
+    ],
+    [
+     33,
+     188,
+     8288,
+     1,
+     1
+    ],
+    [
+     33,
+     196,
+     7546,
+     0,
+     0
+    ],
+    [
+     33,
+     204,
+     3546,
+     0,
+     0
+    ],
+    [
+     33,
+     212,
+     2152,
+     0,
+     0
+    ],
+    [
+     35,
+     156,
+     47,
+     null,
+     null
+    ],
+    [
+     35,
+     164,
+     120,
+     null,
+     null
+    ],
+    [
+     35,
+     172,
+     344,
+     null,
+     null
+    ],
+    [
+     35,
+     180,
+     803,
+     null,
+     null
+    ],
+    [
+     35,
+     188,
+     940,
+     null,
+     null
+    ],
+    [
+     35,
+     196,
+     753,
+     null,
+     null
+    ],
+    [
+     35,
+     204,
+     336,
+     null,
+     null
+    ],
+    [
+     35,
+     212,
+     220,
+     null,
+     null
+    ]
+   ],
+   "min_possible": 1000,
+   "named_not_shown": 42,
+   "named_not_shown_without_batch": 42
+  },
+  "quadrant_definition": "more_runs: more runs than the median of all possible methods; fewer_turns: fewer turns than the median of all possible methods."
+ },
+ "history": [
+  {
+   "year": 1952,
+   "text": "A program written by R. A. Brooker to Brian Price's specification ran on the Ferranti Mark I at Manchester University and searched for a peal of Stedman Triples with bobs only. By August 1952 it had built a block of 40 sixes that did not join up.",
+   "quote": "last August [i.e. in 1952] the machine actually succeeded in compiling a block of 40 sixes, which, however, did not join up to the start",
+   "citation": "'A Shaggy Dog Story' (Change-Ringers mailing list, 1994; printed in The Ringing World, 20 February 1998), quoting a letter by Brian D. Price in The Ringing World, 1953",
+   "source": "https://www.ringing.info/shaggy.html"
+  },
+  {
+   "year": 1973,
+   "text": "At the Central Council meeting a member said that after a programming course over ten years earlier he had written a program to generate all possible Surprise Major methods.",
+   "quote": "after attending a programming course over 10 years ago, he had written two programs, one to extract false course-ends, and the other to generate all possible Surprise Major methods",
+   "citation": "Central Council of Church Bell Ringers, report of the 1973 meeting",
+   "source": "http://www.methods.org.uk/archive/ccmr1973.htm"
+  },
+  {
+   "year": 1988,
+   "text": "The Central Council's report calls the use of computers for composition proof and method generation well-established.",
+   "quote": "The application to composition proof and method generation is well-established",
+   "citation": "Central Council of Church Bell Ringers, report of the 1988 meeting",
+   "source": "http://www.methods.org.uk/archive/ccmr1988.htm"
+  },
+  {
+   "year": 2015,
+   "text": "Richard Smith listed every palindromic treble-dodging Major method with a regular lead head and at most two blows running in one place, under a one-lead truth rule: 541,822,598 methods, an 18 GB list made in 13 days.",
+   "quote": "There are in fact only 541,822,598 palindromic treble-dodging major methods with regular lead heads and no more than two consecutive blows in one place. The complete list is 18GB long and was generated in 13 days",
+   "citation": "Richard Smith, ringing-theory mailing list, 30 April 2015",
+   "source": "https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-April/025421.html"
+  }
+ ],
+ "proof": {
+  "rows": 224,
+  "distinct_rows_true_course": 224,
+  "group_order": 14,
+  "half_lead_rows": 16,
+  "changes": 33,
+  "pairs_all": 24976,
+  "half_lead_pairs": 120,
+  "pairs_same_treble": 3024,
+  "rows_per_place": 28,
+  "checks": 8,
+  "examples": {
+   "false": {
+    "half": [
+     "345678",
+     "",
+     "34",
+     "1678",
+     "",
+     "125678",
+     "",
+     "38",
+     "12",
+     "34",
+     "12",
+     "58",
+     "12",
+     "36",
+     "12",
+     "58"
+    ],
+    "le": "12",
+    "notation": "345678-34.1678-125678-38.12.34.12.58.12.36.12.58,12",
+    "clash_pairs": [
+     [
+      0,
+      2
+     ]
+    ],
+    "loose_clash_pairs": [
+     [
+      0,
+      2
+     ]
+    ],
+    "course_rows": 224,
+    "repeats": 14,
+    "repeated": [
+     [
+      29,
+      32
+     ],
+     [
+      31,
+      34
+     ],
+     [
+      61,
+      64
+     ],
+     [
+      63,
+      66
+     ],
+     [
+      93,
+      96
+     ],
+     [
+      95,
+      98
+     ],
+     [
+      125,
+      128
+     ],
+     [
+      127,
+      130
+     ],
+     [
+      157,
+      160
+     ],
+     [
+      159,
+      162
+     ],
+     [
+      189,
+      192
+     ],
+     [
+      191,
+      194
+     ],
+     [
+      0,
+      221
+     ],
+     [
+      2,
+      223
+     ]
+    ],
+    "repeated_in_different_leads": true,
+    "one_lead_true": true,
+    "next_lead_head_new": false,
+    "rule": "first method in a seeded search over random regular half-leads that is not in the library and has exactly one failed check, failing Smith's rule too"
+   },
+   "loose_only": {
+    "half": [
+     "",
+     "5678",
+     "34",
+     "1678",
+     "",
+     "78",
+     "56",
+     "1238",
+     "",
+     "12",
+     "",
+     "58",
+     "36",
+     "",
+     "1456",
+     "78"
+    ],
+    "le": "18",
+    "notation": "-5678.34.1678-78.56.1238-12-58.36-1456.78,18",
+    "clash_pairs": [
+     [
+      1,
+      3
+     ]
+    ],
+    "loose_clash_pairs": [],
+    "course_rows": 224,
+    "repeats": 14,
+    "repeated": [
+     [
+      1,
+      92
+     ],
+     [
+      3,
+      94
+     ],
+     [
+      33,
+      124
+     ],
+     [
+      35,
+      126
+     ],
+     [
+      65,
+      156
+     ],
+     [
+      67,
+      158
+     ],
+     [
+      28,
+      161
+     ],
+     [
+      30,
+      163
+     ],
+     [
+      97,
+      188
+     ],
+     [
+      99,
+      190
+     ],
+     [
+      60,
+      193
+     ],
+     [
+      62,
+      195
+     ],
+     [
+      129,
+      220
+     ],
+     [
+      131,
+      222
+     ]
+    ],
+    "repeated_in_different_leads": true,
+    "one_lead_true": true,
+    "next_lead_head_new": true,
+    "rule": "first method in a seeded search over random regular half-leads that is not in the library and has exactly one failed check, passing Smith's rule"
+   }
+  },
+  "examples_searched": 9
+ },
+ "features": {
+  "places": {
+   "label": "Places per half-lead",
+   "definition": "Total number of places made in the 16 changes of the half-lead.",
+   "sanity_check": true,
+   "bins": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "sampled": true,
+   "random": [
+    4e-05,
+    0.0,
+    0.00045,
+    0.0,
+    0.005103,
+    0.0,
+    0.028263,
+    0.0,
+    0.09244,
+    0.0,
+    0.192647,
+    0.0,
+    0.257903,
+    0.0,
+    0.226237,
+    0.0,
+    0.132383,
+    0.0,
+    0.050957,
+    0.0,
+    0.011883,
+    0.0,
+    0.00159,
+    0.0,
+    0.0001,
+    0.0,
+    3e-06
+   ],
+   "named": [
+    0.062964,
+    0.0,
+    0.203879,
+    0.0,
+    0.337993,
+    0.0,
+    0.234101,
+    0.0,
+    0.09621,
+    0.0,
+    0.015867,
+    0.0,
+    0.033119,
+    0.0,
+    0.000126,
+    0.0,
+    0.015741,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "random_mean": 28.4295,
+   "named_mean": 20.7437,
+   "named_mean_without_batch": 20.3011,
+   "p": 0.0455,
+   "p_strict": 0.03,
+   "p_at_least": 0.0611,
+   "ci_date": [
+    0.0175,
+    0.1062
+   ],
+   "ci_society": [
+    0.0163,
+    0.1069
+   ],
+   "p_equal_society": 0.0193,
+   "p_without_batch": 0.021,
+   "ci_date_without_batch": [
+    0.0172,
+    0.0283
+   ]
+  },
+  "crosses": {
+   "label": "Cross changes per half-lead",
+   "definition": "Number of the 16 changes of the half-lead in which every bell swaps (no places).",
+   "sanity_check": true,
+   "bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "sampled": true,
+   "random": [
+    0.00083,
+    0.01101,
+    0.05931,
+    0.170823,
+    0.279593,
+    0.273273,
+    0.154877,
+    0.044923,
+    0.00536
+   ],
+   "named": [
+    0.003526,
+    0.0,
+    0.001133,
+    0.011963,
+    0.042186,
+    0.131596,
+    0.259413,
+    0.292784,
+    0.257398
+   ],
+   "random_mean": 4.4134,
+   "named_mean": 6.53,
+   "named_mean_without_batch": 6.6095,
+   "p": 0.8723,
+   "p_strict": 0.82,
+   "p_at_least": 0.9246,
+   "ci_date": [
+    0.8382,
+    0.8917
+   ],
+   "ci_society": [
+    0.8311,
+    0.9062
+   ],
+   "p_equal_society": 0.8978,
+   "p_without_batch": 0.885,
+   "ci_date_without_batch": [
+    0.8754,
+    0.8928
+   ]
+  },
+  "p78": {
+   "label": "78-place changes per half-lead",
+   "definition": "Number of the first 15 changes of the half-lead (the half-lead change excluded) that make places in 7th and 8th.",
+   "sanity_check": true,
+   "bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sampled": true,
+   "random": [
+    0.042453,
+    0.213363,
+    0.36765,
+    0.275033,
+    0.09319,
+    0.00831
+   ],
+   "named": [
+    0.924569,
+    0.007556,
+    0.037527,
+    0.000252,
+    0.029971,
+    0.000126
+   ],
+   "random_mean": 2.1881,
+   "named_mean": 0.2039,
+   "named_mean_without_batch": 0.0214,
+   "p": 0.0659,
+   "p_strict": 0.0371,
+   "p_at_least": 0.0947,
+   "ci_date": [
+    0.0241,
+    0.1853
+   ],
+   "ci_society": [
+    0.0238,
+    0.1656
+   ],
+   "p_equal_society": 0.0359,
+   "p_without_batch": 0.0251,
+   "ci_date_without_batch": [
+    0.0239,
+    0.0263
+   ]
+  },
+  "rightplace": {
+   "label": "Right-place",
+   "definition": "1 if every odd-numbered change of the half-lead (1st, 3rd, ..., 15th) is a cross change, else 0.",
+   "sanity_check": true,
+   "bins": [
+    0,
+    1
+   ],
+   "sampled": true,
+   "random": [
+    0.99464,
+    0.00536
+   ],
+   "named": [
+    0.742602,
+    0.257398
+   ],
+   "random_mean": 0.0054,
+   "named_mean": 0.2574,
+   "named_mean_without_batch": 0.2711,
+   "p": 0.626,
+   "p_strict": 0.256,
+   "p_at_least": 0.996,
+   "ci_date": [
+    0.6078,
+    0.6397
+   ],
+   "ci_society": [
+    0.597,
+    0.6649
+   ],
+   "p_equal_society": 0.6669,
+   "p_without_batch": 0.6328,
+   "ci_date_without_batch": [
+    0.6252,
+    0.6407
+   ]
+  }
+ },
+ "cells": {
+  "total": 501783677,
+  "fine_cells": 638,
+  "rightplace_share_exact": 0.005295,
+  "rightplace_share_sample": 0.00536,
+  "runs_mean_exact": 10.5727,
+  "runs_mean_sample": 10.5777
+ },
+ "map": {
+  "bins": 4096,
+  "occupied": 473,
+  "occupied_fraction": 0.1155,
+  "uniform_expected_fraction": 0.8561,
+  "uniform_expected_occupied": 3506.8
+ }
+}

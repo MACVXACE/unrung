@@ -1,0 +1,25 @@
+{
+ "note": "Each quote must appear word for word in the cached page named by 'page' (whitespace and HTML entities normalised); src/build_results.py checks this.",
+ "events": [
+  {"year": 1952,
+   "text": "A program written by R. A. Brooker to Brian Price's specification ran on the Ferranti Mark I at Manchester University and searched for a peal of Stedman Triples with bobs only. By August 1952 it had built a block of 40 sixes that did not join up.",
+   "quote": "last August [i.e. in 1952] the machine actually succeeded in compiling a block of 40 sixes, which, however, did not join up to the start",
+   "citation": "'A Shaggy Dog Story' (Change-Ringers mailing list, 1994; printed in The Ringing World, 20 February 1998), quoting a letter by Brian D. Price in The Ringing World, 1953",
+   "page": "shaggy.html"},
+  {"year": 1973,
+   "text": "At the Central Council meeting a member said that after a programming course over ten years earlier he had written a program to generate all possible Surprise Major methods.",
+   "quote": "after attending a programming course over 10 years ago, he had written two programs, one to extract false course-ends, and the other to generate all possible Surprise Major methods",
+   "citation": "Central Council of Church Bell Ringers, report of the 1973 meeting",
+   "page": "ccmr1973.htm"},
+  {"year": 1988,
+   "text": "The Central Council's report calls the use of computers for composition proof and method generation well-established.",
+   "quote": "The application to composition proof and method generation is well-established",
+   "citation": "Central Council of Church Bell Ringers, report of the 1988 meeting",
+   "page": "ccmr1988.htm"},
+  {"year": 2015,
+   "text": "Richard Smith listed every palindromic treble-dodging Major method with a regular lead head and at most two blows running in one place, under a one-lead truth rule: 541,822,598 methods, an 18 GB list made in 13 days.",
+   "quote": "There are in fact only 541,822,598 palindromic treble-dodging major methods with regular lead heads and no more than two consecutive blows in one place. The complete list is 18GB long and was generated in 13 days",
+   "citation": "Richard Smith, ringing-theory mailing list, 30 April 2015",
+   "page": "025421.html"}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "mode": "public-safe",
+ "files": [
+  "app.js",
+  "audio.js",
+  "challenge.js",
+  "charts.js",
+  "data/challenge.json",
+  "data/results.json",
+  "data/site.json",
+  "data/sky.json",
+  "engine.js",
+  "index.html",
+  "proof.js",
+  "sky.js",
+  "style.css",
+  "worker.js"
+ ]
+}
