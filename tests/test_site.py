@@ -234,13 +234,15 @@ def test_only_method_generation_entries_mark_the_timeline(results):
 
 
 def test_public_page_wording():
-    """No '1%' for the white stars, no claim that ringers still ring the classics, no repository link,
+    """No '1%' for the white stars, no claim that ringers still ring the classics, one link to the real repository,
     the only date claim in the challenge is 'in print by 1868', and the public-safe footer line is there."""
     html = (ROOT / 'docs' / 'index.html').read_text()
     page = ' '.join((ROOT / 'site' / f).read_text() for f in ('index.html', 'app.js', 'challenge.js', 'sky.js'))
     assert not re.search(r'(?<![\d.])1%', page)
     assert not re.search(r'still (ring|use)', page, re.I)
-    assert not re.search(r'github|gitlab|repositor', page, re.I)
+    link = '<a href="https://github.com/MACVXACE/unrung">github.com/MACVXACE/unrung</a>'
+    assert page.count(link) == html.count(link) == 1
+    assert not re.search(r'github|gitlab|repositor', page.replace(link, ''), re.I)
     card = html[html.index('id="challenge"'):html.index('id="inspector"')]
     assert re.findall(r'\b1[6-9]\d\d\b|\b20\d\d\b', re.sub(r'<[^>]+>', ' ', card)) == ['1868']
     assert ('Aggregate corpus statistics derived from the CCCBR Methods Library; individual modern method names '
