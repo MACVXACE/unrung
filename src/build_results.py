@@ -31,6 +31,7 @@ SAMPLE_N = 300_000
 WORKERS = 3
 MAP_BINS = 4096
 SKY_GRID = 64
+LAYER_GRID = 32          # squares per side for the trade-off layer of the map (about 290 draws each)
 BRIGHT_SHARE = 0.01
 TWINS = 40
 GRID_MIN = 1000
@@ -662,10 +663,17 @@ def main():
     for r in ranks:
         cell_counts[r * len(cell_counts) // S.total] += 1
     bright = sorted({(k, int(f['runs'])) for k, f in zip(draw_ranks, sample) if f['runs'] >= thr and k not in rank_set})
+    # share of methods with more runs and fewer turns than the medians, estimated per square from the random draw
+    lay_n, lay_k = [0] * (LAYER_GRID ** 2), [0] * (LAYER_GRID ** 2)
+    for k, f in zip(draw_ranks, sample):
+        c = k * len(lay_n) // S.total
+        lay_n[c] += 1
+        lay_k[c] += f['runs'] > tradeoff['median_runs'] and f['turns'] < tradeoff['median_turns']
     sky = {'grid': SKY_GRID, 'curve': 'hilbert', 'cell_of_rank': 'floor(rank * grid^2 / total)', 'total': S.total,
            'counts': cell_counts, 'named_total': len(named),
            'bright_runs_at_least': thr, 'bright_share_of_space_exact': round(above / S.total, 6),
-           'bright_from_draws': SAMPLE_N, 'seed': SEED, 'bright': [list(b) for b in bright]}
+           'bright_from_draws': SAMPLE_N, 'seed': SEED, 'bright': [list(b) for b in bright],
+           'tradeoff': {'grid': LAYER_GRID, 'from_draws': SAMPLE_N, 'drawn': lay_n, 'both': lay_k}}
 
     # --- challenge: classics and their twins ---
     def pct(values, counts, x):

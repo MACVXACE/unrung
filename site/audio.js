@@ -69,6 +69,8 @@
   const LOOKAHEAD = 0.3;
   const pcm = new Array(8).fill(null);          // Float32Arrays, prepared before any gesture
   let ctx = null, master = null, bufs = new Array(8).fill(null), timer = 0, raf = 0, run = null;
+  const subs = [];                              // onStrike subscribers
+  const BURST = 3;                              // after a stall, report only the newest few blows
   const settings = { tempo: 0.10, volume: 0.8, muted: false };
   let scheduled = 0;
 
@@ -154,16 +156,25 @@
     const now = ctx.currentTime - (ctx.outputLatency || 0);   // what is being heard, not what is being computed
     while (r.seen + 1 < r.blows.length && r.blows[r.seen + 1][0] <= now) r.seen++;
     const b = r.blows[r.seen];
-    if (!b || b[0] > now) return { row: 0, pos: -1, frac: 0, now, started: false };
+    if (!b || b[0] > now) return { row: r.from, pos: -1, frac: 0, now, started: false };
     return { row: b[1], pos: b[2], frac: (b[2] + 1) / 8, now, started: true, blow: r.seen };
+  }
+
+  function notify(ev) { for (const f of subs) { try { f(ev); } catch (e) { console.error(e); } } }
+  // Each blow once, when it is heard (same clock as position()).
+  function heard(r, p) {
+    if (!p || !p.started) return;
+    if (p.blow - r.fired > BURST) r.fired = p.blow - BURST;
+    while (r.fired < p.blow) { const b = r.blows[++r.fired]; notify({ bell: r.rows[b[1]][b[2]], row: b[1], pos: b[2], tag: r.tag }); }
   }
 
   function frame() {
     const r = run;
     if (!r) return;
     const p = position();
+    heard(r, p);
     if (r.onFrame) r.onFrame(p);
-    if (r.end !== null && ctx.currentTime > r.end + 0.15) { finish(false); return; }
+    if (r.end !== null && ctx.currentTime > r.end + 0.15 + (ctx.outputLatency || 0)) { finish(false); return; }
     raf = requestAnimationFrame(frame);
   }
 
@@ -181,14 +192,16 @@
     if (r && r.onEnd) r.onEnd(cut);
   }
 
-  // rows: arrays of bell numbers 1..8. Only one thing plays at a time.
+  // rows: arrays of bell numbers 1..8. Only one thing plays at a time. opts.from: first row to ring; row
+  // numbers stay absolute (position(), onStrike) and the handstroke gap follows the absolute row.
   function play(rows, opts) {
     if (run) finish(true);
     if (!unlock()) return false;
     const gain = ctx.createGain();
     gain.connect(master);
-    run = Object.assign({ rows, gain, sources: [], blows: [], seen: 0, row: 0, pos: 0, end: null,
-      time: ctx.currentTime + 0.06 }, opts || {});
+    const from = Math.max(0, Math.min(rows.length - 1, Math.floor((opts && opts.from) || 0)));
+    run = Object.assign({ tag: null }, opts || {}, { rows, gain, sources: [], blows: [], seen: 0, fired: -1, from, row: from, pos: 0, end: null,
+      time: ctx.currentTime + 0.06 });
     tick();
     timer = setInterval(tick, 25);
     raf = requestAnimationFrame(frame);
@@ -197,13 +210,22 @@
 
   function stop() { if (run) finish(true); }
 
+  // One bell now, alongside anything that is playing.
+  function ring(bell) {
+    if (!unlock()) return false;
+    strike({ gain: master, sources: [] }, bell, ctx.currentTime + 0.01);
+    notify({ bell, row: -1, pos: -1, tag: 'ring' });
+    return true;
+  }
+  function onStrike(fn) { subs.push(fn); return () => { const i = subs.indexOf(fn); if (i >= 0) subs.splice(i, 1); }; }
+
   function set(k, v) {
     settings[k] = v;
     if (master) master.gain.setTargetAtTime(gainValue(), ctx.currentTime, 0.02);
   }
 
   root.Bells = Object.assign(api, {
-    unlock, play, stop, set, position, settings,
+    unlock, play, stop, ring, onStrike, set, position, settings,
     playing: () => run !== null,
     info: () => ({ state: ctx ? ctx.state : 'none', time: ctx ? ctx.currentTime : 0, scheduled, ready: pcm.filter(Boolean).length })
   });

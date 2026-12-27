@@ -3,13 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unrung</title>
-<meta name="description" content="Every eight-bell treble-dodging method of one common kind, counted exactly and numbered. Listen to two, and see which ones ringers kept.">
+<title>Unrung: every method on eight bells, counted</title>
+<meta name="description" content="Every eight-bell treble-dodging method of one common kind, counted exactly and numbered: 501,783,677 of them. Ringers named 7,941. Listen to two, and see which ones ringers kept.">
+<link rel="canonical" href="https://macvxace.github.io/unrung/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://macvxace.github.io/unrung/">
+<meta property="og:title" content="Unrung: every method on eight bells, counted">
+<meta property="og:description" content="501,783,677 possible methods on eight church bells, counted exactly and playable. Ringers named 7,941. Can you hear which ones they kept?">
+<meta property="og:image" content="https://macvxace.github.io/unrung/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 1-bit drawing of a church tower and its eight bells, with the title Unrung">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unrung: every method on eight bells, counted">
+<meta name="twitter:description" content="501,783,677 possible methods on eight church bells, counted exactly and playable. Ringers named 7,941.">
+<meta name="twitter:image" content="https://macvxace.github.io/unrung/og-image.png">
+<meta name="theme-color" content="#F5F1E8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:,">
 </head>
 <body>
-<a class="skip" href="#challenge">Skip to the listening test</a>
+<a class="skip" href="#challenge">Skip to the blind test</a>
+
+<header class="topbar" id="topbar">
+  <div class="bar">
+    <a class="wordmark" href="#top">Unrung</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#challenge">Blind Test</a><a href="#atlas">The Atlas</a><a href="#surprises">Findings</a><a href="#checks">The Proof</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/MACVXACE/unrung">GitHub ↗</a>
+      <button type="button" class="pill" id="nav-ring" disabled>Ring an unrung</button>
+    </div>
+  </div>
+</header>
+<nav class="nav-row" aria-label="Sections">
+  <a href="#challenge">Blind Test</a><a href="#atlas">The Atlas</a><a href="#surprises">Findings</a><a href="#checks">The Proof</a>
+</nav>
 
 <div id="load-error" class="load-error" hidden>
   <p><strong>The data did not load.</strong> This page reads its numbers from files next to it, which browsers only allow over http. From the project folder, run:</p>
@@ -19,231 +51,318 @@
 </div>
 
 <header class="hero" id="top">
-  <div class="hero-text">
-    <h1>Unrung</h1>
-    <p class="lede">There are exactly <strong data-stat="space.total" data-format="int"></strong> ways to ring one standard kind of pattern on eight church bells. Ringers have rung and named <strong data-stat="named.in_scope" data-format="int"></strong>. <a href="#surprises">What did they choose?</a></p>
+  <div class="wrap hero-text">
+    <p class="eyebrow"><span class="nw"><span data-stat="space.total" data-format="int"></span> valid patterns ·</span> <span class="nw"><span data-stat="named.in_scope" data-format="int"></span> named since <span data-stat="timeline.bins.0.from"></span> ·</span> <span class="nw">8 bells</span></p>
+    <h1><span class="h1-line">Half a billion patterns.</span> <span class="h1-line">Ringers named <span data-stat="named.in_scope" data-format="int"></span>.</span></h1>
+    <p class="lede">Every method of one standard kind on eight church bells, counted exactly and playable here, next to the ones people chose.</p>
+    <div class="actions">
+      <a class="pill" href="#challenge">Take the blind test</a>
+      <a class="tlink" href="#atlas">Explore the atlas of <span data-stat="space.total" data-format="int"></span> →</a>
+    </div>
   </div>
+  <canvas id="belfry" class="belfry" role="img" aria-label="A drawing of a church tower and its eight bells. The bells swing when anything rings on this page; click a bell to ring it."></canvas>
+</header>
 
-  <section id="challenge" class="card challenge" aria-labelledby="ch-h">
-    <h2 id="ch-h">Can you hear 300 years of taste?</h2>
-    <p class="ch-line">One of these two patterns was in print by 1868. The other is a random pattern of the same design, with no name in the Central Council's library. Which one did people keep?</p>
-    <div class="ab">
-      <div class="ab-panel" id="panel-0">
-        <div class="ab-head"><span class="ab-letter" aria-hidden="true">A</span><button type="button" class="btn btn-quiet ab-play" data-play="0" aria-label="Play A">Play A</button></div>
-        <canvas class="ab-lines" role="img" aria-label="Pattern A: the path of the treble and of bell 2 through 16 rows, drawn as it plays"></canvas>
-        <p class="ab-name"></p>
+<main>
+<section id="challenge" class="sec" aria-labelledby="ch-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Blind test · Human vs. void</p>
+      <h2 id="ch-h">Can you hear 300 years of taste?</h2>
+      <p class="ch-line">One of these two patterns was in print by 1868. The other is a random pattern of the same design, with no name in the Central Council's library. Which one did people keep?</p>
+    </div>
+    <div class="ch-round">
+      <p class="round-text" id="ch-round-text" aria-live="polite">Round 1 of 5</p>
+      <ol class="segs" id="ch-segs" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      <p class="sr-only" id="ch-segs-text"></p>
+      <div class="ch-transport">
+        <button type="button" id="ch-play" class="pill">Play A, then B</button>
+        <button type="button" id="ch-stop" class="btn" disabled>Stop</button>
       </div>
-      <div class="ab-panel" id="panel-1">
-        <div class="ab-head"><span class="ab-letter" aria-hidden="true">B</span><button type="button" class="btn btn-quiet ab-play" data-play="1" aria-label="Play B">Play B</button></div>
-        <canvas class="ab-lines" role="img" aria-label="Pattern B: the path of the treble and of bell 2 through 16 rows, drawn as it plays"></canvas>
-        <p class="ab-name"></p>
+    </div>
+    <div id="ch-game">
+      <div class="ab">
+        <div class="ab-panel" id="panel-0">
+          <div class="ab-head"><h3 class="ab-title">Pattern A</h3><span class="ab-ring" aria-hidden="true">ringing</span></div>
+          <canvas class="ab-lines" role="img" aria-label="Pattern A: the path of the treble and of bell 2 through 16 rows, faint until it rings"></canvas>
+          <p class="ab-name"></p>
+          <div class="ab-foot">
+            <button type="button" class="btn ab-play" data-play="0">Ring A</button>
+            <button type="button" class="btn btn-pick" data-pick="0">Pick A</button>
+          </div>
+        </div>
+        <div class="ab-panel" id="panel-1">
+          <div class="ab-head"><h3 class="ab-title">Pattern B</h3><span class="ab-ring" aria-hidden="true">ringing</span></div>
+          <canvas class="ab-lines" role="img" aria-label="Pattern B: the path of the treble and of bell 2 through 16 rows, faint until it rings"></canvas>
+          <p class="ab-name"></p>
+          <div class="ab-foot">
+            <button type="button" class="btn ab-play" data-play="1">Ring B</button>
+            <button type="button" class="btn btn-pick" data-pick="1">Pick B</button>
+          </div>
+        </div>
+      </div>
+      <p class="ab-key small"><span class="lk lk-treble" aria-hidden="true"></span>treble (bell 1) <span class="lk lk-blue" aria-hidden="true"></span>bell 2 <span class="lk lk-run" aria-hidden="true"></span>four bells in order, marked as they ring. Each plays 16 rows; the rest of a lead is their mirror image. <span class="keys-hint">Keys A and B switch while ringing.</span></p>
+      <div id="ch-reveal" class="reveal"></div>
+      <div class="ch-next" id="ch-next" hidden>
+        <button type="button" class="pill" id="ch-another">Next round</button>
+        <button type="button" class="btn" id="ch-find">Inspect both in the atlas</button>
       </div>
     </div>
-    <p class="ab-key small"><span class="line-key treble" aria-hidden="true"></span> treble (bell 1) <span class="line-key blue" aria-hidden="true"></span> bell 2. Each plays 16 rows; the rest of a lead is their mirror image.</p>
-    <button type="button" id="ch-play" class="btn btn-main">Play A, then B</button>
-    <div class="pick" id="ch-pick" role="group" aria-labelledby="ch-pick-q">
-      <span id="ch-pick-q" class="pick-q">Your pick</span>
-      <button type="button" class="btn" data-pick="0">A</button>
-      <button type="button" class="btn" data-pick="1">B</button>
-    </div>
-    <div id="ch-reveal" class="reveal" aria-live="polite"></div>
-    <div class="ch-next" id="ch-next" hidden>
-      <button type="button" class="btn" id="ch-another">Another pair</button>
-      <button type="button" class="btn btn-quiet" id="ch-find">Find it in the sky</button>
-    </div>
-    <p class="tally small" id="ch-tally" aria-live="polite"></p>
-    <div class="sound" data-sound></div>
-  </section>
+    <div id="ch-verdict" class="verdict-card" hidden tabindex="-1"></div>
+    <div class="sound" id="ch-sound" data-sound></div>
+  </div>
+</section>
 
-  <aside class="inspector" id="inspector" aria-labelledby="m-heading">
-    <div class="in-head">
-      <h2 id="m-heading" class="eyebrow">Current method</h2>
-      <button type="button" class="in-close" id="in-close" aria-label="Close the method panel">&times;</button>
+<section id="atlas" class="sec" aria-labelledby="atlas-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The Atlas</p>
+      <h2 id="atlas-h">Every possible method, in number order</h2>
+      <p class="intro">Every possible method has a number, and a Hilbert curve folds the number line into this square. Position follows the numbering and nothing else. Click anywhere to pick the method at that point, then press Play to hear it.</p>
     </div>
-    <p class="m-number"><span class="m-no">No.</span> <span id="m-number">&nbsp;</span></p>
-    <p class="m-status" id="m-status"><span class="badge" id="m-badge" aria-hidden="true"></span><span id="m-status-text">Preparing the method tables&hellip;</span></p>
-    <canvas id="mini" class="mini" role="img" aria-label="Blue line of bell 2 through the whole plain course, one column per lead"></canvas>
-    <p class="m-feat small" id="m-feat"></p>
-    <div class="m-play">
-      <button type="button" id="play" class="btn" disabled>Play</button>
-      <button type="button" id="stop" class="btn btn-quiet" disabled>Stop</button>
-      <span class="m-row" id="m-row" aria-hidden="true"></span>
+    <div class="atlas-top">
+    <fieldset class="layers" id="layers">
+        <legend class="sr-only">Map layer</legend>
+        <label><input type="radio" name="layer" value="density" checked><span>Named density</span></label>
+        <label><input type="radio" name="layer" value="gems"><span>Unrung gems (<span data-sky="bright_runs_at_least"></span>+ runs)</span></label>
+        <label><input type="radio" name="layer" value="tradeoff"><span>Trade-off overlay</span></label>
+      </fieldset>
     </div>
-  </aside>
-
-  <figure class="sky-fig" id="sky-fig">
-    <div class="sky-wrap" id="sky-wrap">
-      <canvas id="sky" tabindex="0" aria-describedby="sky-caption" aria-label="Map of every possible method in number order. Gold glow: named methods. White points: unnamed methods with many runs. Click or tap to pick the method at a point. Plus and minus zoom, arrow keys pan, Enter plays the current method."></canvas>
-      <div class="zoom" role="group" aria-label="Zoom the map">
-        <button type="button" class="zbtn" id="z-in" aria-label="Zoom in">+</button>
-        <button type="button" class="zbtn" id="z-out" aria-label="Zoom out">&minus;</button>
-        <button type="button" class="zbtn" id="z-reset" aria-label="Reset zoom">&#8634;</button>
+    <div class="atlas-grid">
+      <div class="plate">
+        <div class="sky-wrap" id="sky-wrap">
+          <canvas id="sky" tabindex="0" aria-describedby="sky-caption" aria-label="Map of every possible method in number order. Click or tap to pick the method at a point. Plus and minus zoom, arrow keys pan, Enter plays the current method."></canvas>
+          <div class="zoom" role="group" aria-label="Zoom the map">
+            <button type="button" class="zbtn" id="z-in" aria-label="Zoom in">+</button>
+            <button type="button" class="zbtn" id="z-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="zbtn" id="z-reset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <div id="sky-tip" class="tip" role="status" hidden></div>
+          <p id="sky-read" class="readout" aria-hidden="true"></p>
+        </div>
       </div>
-      <div id="sky-tip" class="tip" role="status" hidden></div>
+      <aside class="inspector" id="inspector" aria-labelledby="m-heading">
+        <div class="in-head">
+          <h3 id="m-heading" class="eyebrow">Method No.</h3>
+          <p class="m-number" id="m-number">&nbsp;</p>
+          <button type="button" class="in-close" id="in-close" aria-label="Close the method panel">&times;</button>
+        </div>
+        <p class="m-status" id="m-status"><span class="badge" id="m-badge" aria-hidden="true"></span><span id="m-status-text">Preparing the method tables&hellip;</span></p>
+        <div class="pair-switch" id="pair-switch" role="group" aria-label="The last blind-test pair" hidden></div>
+        <div class="tower" id="tower">
+          <p class="t-label" id="t-label" aria-hidden="true"></p>
+          <p class="t-row" id="t-row" aria-hidden="true"></p>
+          <div class="t-bells" id="t-bells" aria-hidden="true"></div>
+          <p class="sr-only" id="m-row" aria-live="off"></p>
+        </div>
+        <div class="transport">
+          <button type="button" class="btn btn-sq" id="row-prev" aria-label="Previous row" disabled>‹</button>
+          <button type="button" class="pill" id="play" disabled>Play</button>
+          <button type="button" class="btn btn-sq" id="row-next" aria-label="Next row" disabled>›</button>
+          <button type="button" class="btn" id="stop" disabled>Stop</button>
+        </div>
+        <div class="sound in-sound" data-sound></div>
+        <p class="m-feat" id="m-feat"></p>
+        <canvas id="mini" class="mini" role="img" aria-label="Line of bell 2 through the whole plain course, one column per lead"></canvas>
+        <div class="nb">
+          <span class="nb-label">Neighbour</span>
+          <button type="button" class="btn" id="nb-prev" aria-label="Previous number" disabled>− 1</button>
+          <button type="button" class="btn" id="nb-next" aria-label="Next number" disabled>+ 1</button>
+          <button type="button" class="btn" id="share" disabled>Copy share link</button>
+        </div>
+        <p class="nb-diff small" id="nb-diff" aria-live="polite"></p>
+        <div class="share">
+          <span class="share-msg small" id="share-msg" role="status"></span>
+          <input type="text" id="share-out" class="share-out" readonly hidden aria-label="Share link">
+        </div>
+      </aside>
     </div>
-    <figcaption class="sky-caption" id="sky-caption">
-      <span class="keys">
-        <span class="key"><span class="key-glow" aria-hidden="true"></span>gold glow: named methods in that square</span>
-        <span class="key"><span class="key-white" aria-hidden="true"></span><span>white: unnamed, <span data-sky="bright_runs_at_least"></span> or more runs</span></span>
-        <span class="key" data-mode="full"><span class="key-star" aria-hidden="true"></span>gold point: one named method</span>
-        <span class="key"><span class="key-ring" aria-hidden="true"></span>current method</span>
-        <span class="key" id="key-batch" hidden><span class="key-square" aria-hidden="true"></span>first rung in the 1983 peal</span>
+    <p class="sky-caption" id="sky-caption">
+      <span class="layer-line" id="layer-line" aria-live="polite">
+        <span data-layer="density"><strong>Named density.</strong> Squares that hold named methods are filled with dots, gold where there are few and vermilion where there are many. The dots are a texture showing how many named methods the square holds, not individual methods. Pins mark the <span class="pin-n"></span> densest squares.</span>
+        <span data-layer="gems" hidden><strong>Unrung gems.</strong> Silver-white points are unnamed methods with <span data-sky="bright_runs_at_least"></span> or more four-bell runs, from a random draw of <span data-sky="bright_from_draws" data-format="int"></span>. The named texture is dimmed.</span>
+        <span data-layer="tradeoff" hidden><strong>Trade-off overlay.</strong> Paper-white dots fill each of <span id="tr-squares"></span> larger squares by the share of its methods with more runs and fewer turns than the middle possible method. These shares are estimated from the random draw of <span data-sky="tradeoff.from_draws" data-format="int"></span>, about <span id="per-square"></span> per square; the overall share, <span data-stat="tradeoff.space.quadrants.more_runs_fewer_turns" data-format="pct0"></span>, is exact. Vermilion outlines mark the smaller squares that hold named methods.</span>
       </span>
-      <span>Every possible method has a number, and a Hilbert curve folds the number line into this square. Position follows the numbering and nothing else. Named methods fall in only <span data-stat="map.occupied" data-format="int"></span> of <span data-stat="map.bins" data-format="int"></span> squares, where an even scatter would reach about <span data-stat="map.uniform_expected_occupied" data-format="int"></span>. White points are unnamed methods from a random draw of <span data-sky="bright_from_draws" data-format="int"></span> with <span data-sky="bright_runs_at_least"></span> or more four-bell runs, the top <span data-sky="bright_share_of_space_exact" data-format="pct2"></span> of all possible methods.</span>
+      <span class="keys">
+        <span class="key" data-layer="density gems"><span class="kd kd-stip" aria-hidden="true"></span>dot texture: how many named methods the square holds, not individual methods</span>
+        <span class="key" data-layer="density"><span class="kd kd-pin" aria-hidden="true"></span><span>the <span class="pin-n"></span> densest squares</span></span>
+        <span class="key" data-layer="tradeoff"><span class="kd kd-paper" aria-hidden="true"></span>share with more runs and fewer turns than the middle method</span>
+        <span class="key" data-layer="tradeoff"><span class="kd kd-outline" aria-hidden="true"></span>squares that hold named methods</span>
+        <span class="key"><span class="kd kd-gem" aria-hidden="true"></span><span>unnamed, <span data-sky="bright_runs_at_least"></span> or more runs</span></span>
+        <span class="key"><span class="kd kd-star" aria-hidden="true"></span>printed by 1868</span>
+        <span class="key" data-mode="full"><span class="kd kd-named" aria-hidden="true"></span>one named method</span>
+        <span class="key"><span class="kd kd-ring" aria-hidden="true"></span>current method</span>
+        <span class="key" id="key-batch" hidden><span class="kd kd-square" aria-hidden="true"></span>first rung in the 1983 peal</span>
+      </span>
+      <span class="cap-more">Named methods fall in only <span data-stat="map.occupied" data-format="int"></span> of <span data-stat="map.bins" data-format="int"></span> squares, where an even scatter would reach about <span data-stat="map.uniform_expected_occupied" data-format="int"></span>. White points are unnamed methods from a random draw of <span data-sky="bright_from_draws" data-format="int"></span> with <span data-sky="bright_runs_at_least"></span> or more four-bell runs, the top <span data-sky="bright_share_of_space_exact" data-format="pct2"></span> of all possible methods.</span>
       <span data-mode="full"><label class="toggle"><input type="checkbox" id="batch-toggle"> Mark the <span data-stat="named.batch.n" data-format="int"></span> methods of one 1983 peal</label></span>
-    </figcaption>
+    </p>
     <div class="sky-tools">
-      <button type="button" id="ring-unnamed" class="btn" disabled>Ring one nobody has named</button>
+      <button type="button" id="ring-unnamed" class="pill" disabled>Ring one nobody has named</button>
       <div class="picks" role="group" aria-label="Methods printed in 1868" id="picks"></div>
       <form id="goto" class="goto" novalidate>
         <label for="goto-input">Go to number</label>
         <div class="goto-row">
           <input id="goto-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="goto-help goto-error">
-          <button type="submit" class="btn btn-quiet">Go</button>
+          <button type="submit" class="btn">Go</button>
         </div>
         <p id="goto-help" class="small">Any whole number from 1 to <span data-stat="space.total" data-format="int"></span>.</p>
         <p id="goto-error" class="error" role="alert"></p>
       </form>
     </div>
-  </figure>
-</header>
-
-<main>
-<section id="surprises" aria-labelledby="sur-h">
-  <div class="wrap">
-    <h2 id="sur-h">Three surprises</h2>
-    <p class="sur-intro">We compared the methods ringers named with every method they could have named. A <dfn>run</dfn> is four bells in order, such as 5678. A <dfn>score</dfn> is the chance that a named method has more of something than a possible one; 0.5 means no difference.</p>
-    <div class="sur-grid" id="sur-grid"></div>
   </div>
 </section>
 
-<section id="pattern" aria-labelledby="pattern-h">
+<section id="pattern" class="sec" aria-labelledby="pattern-h">
   <div class="wrap pattern-grid">
-  <div class="pattern-side">
-  <div class="prose">
-    <h2 id="pattern-h">The pattern</h2>
-    <p>Change ringing is played on tuned bells, one ringer to a bell. A <dfn>row</dfn> sounds all eight bells once, in some order. Between rows a bell may only swap with a neighbour; a bell that stays put <dfn>makes a place</dfn>. A <dfn>change</dfn> with no places is a <dfn>cross</dfn>, written <code>-</code>, and <dfn>place notation</dfn> lists the places made in each change.</p>
-    <p>Bell 1, the <dfn>treble</dfn>, dodges up and back: places 1 2 1 2, 3 4 3 4, up to 8 and down again. One trip is a <dfn>lead</dfn> of 32 changes; seven leads make the <dfn>plain course</dfn>, 224 rows. A <dfn>method</dfn> is the rule for one lead. It is <dfn>true</dfn> when none of the 224 rows repeats. The path of one bell is its <dfn>blue line</dfn>.</p>
-    <p>The space counted here: eight bells, a 32-change lead whose second half mirrors the first, Plain Bob lead heads (lead-end change 12 or 18), no bell in one place for more than two blows running, and a true plain course.</p>
-  </div>
-    <div class="pattern-controls" role="group" aria-label="Pattern controls">
-      <div class="ctl">
-        <span class="label" id="lead-label">Lead</span>
-        <div class="stepper">
-          <button type="button" class="btn btn-quiet" id="lead-prev" aria-label="Previous lead">&larr;</button>
-          <span id="lead-num" aria-live="polite" aria-labelledby="lead-label"></span>
-          <button type="button" class="btn btn-quiet" id="lead-next" aria-label="Next lead">&rarr;</button>
+    <div class="pattern-side">
+      <div class="sec-head">
+        <p class="eyebrow">Reading a method</p>
+        <h2 id="pattern-h">The pattern</h2>
+      </div>
+      <div class="prose">
+        <p>Change ringing is played on tuned bells, one ringer to a bell. A <dfn>row</dfn> sounds all eight bells once, in some order. Between rows a bell may only swap with a neighbour; a bell that stays put <dfn>makes a place</dfn>. A <dfn>change</dfn> with no places is a <dfn>cross</dfn>, written <code>-</code>, and <dfn>place notation</dfn> lists the places made in each change.</p>
+        <p>Bell 1, the <dfn>treble</dfn>, dodges up and back: places 1 2 1 2, 3 4 3 4, up to 8 and down again. One trip is a <dfn>lead</dfn> of 32 changes; seven leads make the <dfn>plain course</dfn>, 224 rows. A <dfn>method</dfn> is the rule for one lead. It is <dfn>true</dfn> when none of the 224 rows repeats. The path of one bell is its <dfn>blue line</dfn>.</p>
+        <p>The space counted here: eight bells, a 32-change lead whose second half mirrors the first, Plain Bob lead heads (lead-end change 12 or 18), no bell in one place for more than two blows running, and a true plain course.</p>
+      </div>
+      <div class="pattern-controls" role="group" aria-label="Pattern controls">
+        <div class="ctl">
+          <span class="label" id="lead-label">Lead</span>
+          <div class="stepper">
+            <button type="button" class="btn btn-sq" id="lead-prev" aria-label="Previous lead">&larr;</button>
+            <span id="lead-num" aria-labelledby="lead-label"></span>
+            <button type="button" class="btn btn-sq" id="lead-next" aria-label="Next lead">&rarr;</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label class="label" for="bell-select">Blue line for bell</label>
+          <select id="bell-select">
+            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div class="ctl ctl-buttons">
+          <button type="button" id="play2" class="pill" disabled>Play the course</button>
+          <button type="button" id="stop2" class="btn" disabled>Stop</button>
         </div>
       </div>
-      <div class="ctl">
-        <label class="label" for="bell-select">Blue line for bell</label>
-        <select id="bell-select">
-          <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
-        </select>
-      </div>
-      <div class="ctl ctl-buttons">
-        <button type="button" id="play2" class="btn" disabled>Play the course</button>
-        <button type="button" id="stop2" class="btn btn-quiet" disabled>Stop</button>
-      </div>
-      <div class="sound" data-sound></div>
+      <p class="legend-lines small"><span><span class="lk lk-treble" aria-hidden="true"></span>treble</span> <span><span class="lk lk-blue" aria-hidden="true"></span>blue line (bell <span id="bell-name">2</span>)</span> <span><span class="lk lk-run" aria-hidden="true"></span>four-bell run</span> <span><span class="lk lk-run2" aria-hidden="true"></span>row ending 5678</span> <span id="key-diff" hidden><span class="lk lk-diff" aria-hidden="true"></span>change that differs from the number before</span></p>
       <p class="small">The bells are synthesized in your browser from true-harmonic (Simpson) tuning ratios: hum, prime, tierce, quint, nominal and two quieter upper partials, each fading at its own rate. This is not a recording. Bell 1 is the highest. After every second row comes a gap of one blow, as on real bells (the open handstroke lead).</p>
-      <p class="legend-lines small"><span class="line-key treble" aria-hidden="true"></span>treble <span class="line-key blue" aria-hidden="true"></span><span>blue line (bell <span id="bell-name">2</span>)</span></p>
     </div>
-  </div>
-  <div class="rows-wrap"><svg id="rows" role="img" aria-label="Rows of the selected lead"></svg></div>
+    <div class="rows-wrap"><svg id="rows" role="img" aria-label="Rows of the selected lead"></svg></div>
   </div>
 </section>
 
-<section id="checks" aria-labelledby="checks-h">
-  <div class="wrap">
-  <div class="prose">
-    <h2 id="checks-h">Eight checks</h2>
-    <p>A method is true when no row of its plain course repeats. That looks like a global question: any of the 224 rows could clash with any other. Three steps make it local.</p>
-  </div>
-  <div class="checks-grid">
-    <div class="checks-fig">
-      <div class="steps" role="group" aria-label="Steps of the argument" id="steps">
-        <button type="button" class="chip" id="step-0" aria-controls="check-text">1. All rows</button>
-        <button type="button" class="chip" id="step-1" aria-controls="check-text">2. The treble</button>
-        <button type="button" class="chip" id="step-2" aria-controls="check-text">3. Symmetry</button>
-      </div>
-      <div class="check-text" id="check-text" aria-live="polite"></div>
-      <div class="pair-pick" id="pair-pick" role="group" aria-label="The eight checks" hidden></div>
-      <svg id="course-grid" class="course-grid" role="img" aria-label="The 224 rows of the plain course, one column per lead"></svg>
-      <p class="small grid-key"><span class="gk gk-t" aria-hidden="true"></span>position of the treble in each row <span class="gk gk-on" aria-hidden="true"></span>rows in play <span class="gk gk-rep" aria-hidden="true"></span>row rung twice</p>
-    </div>
-    <div class="checks-side">
-      <fieldset class="examples">
-        <legend>Method shown</legend>
-        <label><input type="radio" name="ex" value="current" checked> Current method (true)</label>
-        <label><input type="radio" name="ex" value="false"> A false method</label>
-        <label><input type="radio" name="ex" value="loose_only"> Passes the looser rule only</label>
-      </fieldset>
-      <p class="ex-text" id="ex-text" aria-live="polite"></p>
-      <dl class="rules">
-        <dt>Plain course true (this page): no row of the 224 repeats</dt>
-        <dd><strong data-stat="space.total" data-format="int"></strong> methods</dd>
-        <dt>One lead true and the next lead head new (Richard Smith's 2015 listing)</dt>
-        <dd><strong data-stat="space.smith_rule_total" data-format="int"></strong> methods; he published <span data-stat="space.smith_published" data-format="int"></span></dd>
-      </dl>
-      <p class="small" id="recount">Your browser is counting them again&hellip;</p>
-      <p class="small">The full proof, the counting recursion and the exact difference between the two rules are in the file PROOF.md that comes with the code.</p>
-    </div>
-  </div>
-  </div>
-</section>
-
-<section id="chose" aria-labelledby="chose-h">
+<div id="findings-wrap">
   <div class="batchbar" role="group" aria-label="1983 peal">
-    <label class="switch"><input type="checkbox" id="wb-toggle"> <span>Leave out one 1983 peal (<span data-stat="named.batch.n" data-format="int"></span> methods)</span></label>
-  </div>
-  <div class="wrap">
-  <div class="prose">
-    <h2 id="chose-h">What people chose</h2>
-    <p>Each <dfn>score</dfn> is the chance that a named method has more of something than a possible method, with ties counted half. 0.5 means no difference. The possible methods are counted exactly, all of them. Ranges are 99% intervals from resampling whole first-performance dates, because methods named together are not independent choices. <span data-stat="named.batch.n" data-format="int"></span> methods were first rung in a single peal in <span data-stat="named.batch.year"></span>, at <span data-stat="named.batch.building"></span>, <span data-stat="named.batch.town"></span>; the switch above removes them from every number, bar and line in this section.</p>
+    <div class="wrap"><label class="switch"><input type="checkbox" id="wb-toggle"> <span>Leave out one 1983 peal (<span data-stat="named.batch.n" data-format="int"></span> methods)</span></label></div>
   </div>
 
-  <h3 class="claim" id="claim-a"></h3>
-  <div class="metric-cards" id="metric-cards"></div>
-
-  <h3 class="claim" id="claim-b"></h3>
-  <div class="two">
-    <div class="prose"><p id="text-b"></p></div>
-    <div class="chart-card"><div id="parts-chart"></div></div>
-  </div>
-
-  <h3 class="claim" id="claim-c"></h3>
-  <div class="two">
-    <div><div class="prose"><p id="text-c"></p><p id="text-c2"></p></div><div class="chart-card"><div id="ladder-chart"></div></div></div>
-    <div class="chart-card"><div id="quad-chart"></div><p class="small" id="quad-note"></p></div>
-  </div>
-
-  <h3 class="claim" id="claim-d"></h3>
-  <div class="two">
-    <div class="prose"><p id="text-d"></p><p id="text-d2"></p></div>
-    <div>
-      <h4>Before 1970 and from 1970</h4>
-      <div id="era-table" class="scroll-x"></div>
+  <section id="surprises" class="sec" aria-labelledby="sur-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Findings</p>
+        <h2 id="sur-h">Three surprises</h2>
+        <p class="intro">We compared the methods ringers named with every method they could have named. A <dfn>run</dfn> is four bells in order, such as 5678. A <dfn>score</dfn> is the chance that a named method has more of something than a possible one; 0.5 means no difference.</p>
+      </div>
+      <div class="sur-grid" id="sur-grid"></div>
     </div>
-  </div>
-  <div class="chart-card timeline-card">
-    <div class="tl-legend small" id="tl-legend"></div>
-    <div class="timeline" id="timeline"></div>
-    <details class="table-view"><summary>Table view</summary><div id="timeline-table" class="scroll-x"></div></details>
-  </div>
-  <h4>Computers and ringing</h4>
-  <ol class="history" id="history"></ol>
-  <details class="sanity">
-    <summary>Textbook design rules, as a sanity check</summary>
-    <p class="small">These are known design preferences, not findings. Scores here compare named methods with the random draw of <span data-stat="meta.sample_n" data-format="int"></span>.</p>
-    <div id="sanity-table" class="scroll-x"></div>
-  </details>
+  </section>
+
+  <section id="chose" class="sec" aria-labelledby="chose-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The detail</p>
+        <h2 id="chose-h">What people chose</h2>
+      </div>
+      <div class="prose">
+        <p>Each <dfn>score</dfn> is the chance that a named method has more of something than a possible method, with ties counted half. 0.5 means no difference. The possible methods are counted exactly, all of them. Ranges are 99% intervals from resampling whole first-performance dates, because methods named together are not independent choices. <span data-stat="named.batch.n" data-format="int"></span> methods were first rung in a single peal in <span data-stat="named.batch.year"></span>, at <span data-stat="named.batch.building"></span>, <span data-stat="named.batch.town"></span>; the switch above removes them from every number, bar and line in this section and in the three surprises.</p>
+      </div>
+
+      <h3 class="claim" id="claim-a"></h3>
+      <div class="metric-cards" id="metric-cards"></div>
+
+      <h3 class="claim" id="claim-b"></h3>
+      <div class="two">
+        <div class="prose"><p id="text-b"></p></div>
+        <div class="chart-card"><div id="parts-chart"></div></div>
+      </div>
+
+      <h3 class="claim" id="claim-c"></h3>
+      <div class="two">
+        <div><div class="prose"><p id="text-c"></p><p id="text-c2"></p></div><div class="chart-card"><div id="ladder-chart"></div></div></div>
+        <div class="chart-card"><div id="quad-chart"></div><p class="small" id="quad-note"></p></div>
+      </div>
+
+      <h3 class="claim" id="claim-d"></h3>
+      <div class="two">
+        <div class="prose"><p id="text-d"></p><p id="text-d2"></p></div>
+        <div>
+          <h4>Before 1970 and from 1970</h4>
+          <div id="era-table" class="scroll-x"></div>
+        </div>
+      </div>
+      <div class="chart-card timeline-card">
+        <div class="tl-legend small" id="tl-legend"></div>
+        <div class="timeline" id="timeline"></div>
+        <details class="table-view"><summary>Table view</summary><div id="timeline-table" class="scroll-x"></div></details>
+      </div>
+      <h4>Computers and ringing</h4>
+      <ol class="history" id="history"></ol>
+      <details class="sanity">
+        <summary>Textbook design rules, as a sanity check</summary>
+        <p class="small">These are known design preferences, not findings. Scores here compare named methods with the random draw of <span data-stat="meta.sample_n" data-format="int"></span>.</p>
+        <div id="sanity-table" class="scroll-x"></div>
+      </details>
+    </div>
+  </section>
+</div>
+
+<section id="checks" class="sec" aria-labelledby="checks-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The Proof</p>
+      <h2 id="checks-h">Eight checks</h2>
+      <p class="intro">A method is true when no row of its plain course repeats. That looks like a global question: any of the 224 rows could clash with any other. Three steps make it local.</p>
+    </div>
+    <div class="rule-bar">
+      <fieldset class="layers rule" id="rule">
+        <legend class="sr-only">Truth rule</legend>
+        <label><input type="radio" name="rule" value="strict" checked><span>Our rule: <span data-stat="space.total" data-format="int"></span></span></label>
+        <label><input type="radio" name="rule" value="loose"><span>Richard Smith's looser rule: <span data-stat="space.smith_rule_total" data-format="int"></span></span></label>
+      </fieldset>
+      <p class="rule-big"><span class="big" id="rule-total" data-stat="space.total" data-format="int"></span> <span class="small" id="rule-what">methods: no row of the 224 repeats. Each check forbids all 14 relabellings.</span></p>
+    </div>
+    <div class="checks-grid">
+      <div class="checks-fig">
+        <div class="steps" role="group" aria-label="Steps of the argument" id="steps">
+          <button type="button" class="chip" id="step-0" aria-controls="check-text">1. All rows</button>
+          <button type="button" class="chip" id="step-1" aria-controls="check-text">2. The treble</button>
+          <button type="button" class="chip" id="step-2" aria-controls="check-text">3. Symmetry</button>
+        </div>
+        <div class="check-text" id="check-text" aria-live="polite"></div>
+        <div class="pair-pick" id="pair-pick" role="group" aria-label="The eight checks" hidden></div>
+        <svg id="course-grid" class="course-grid" role="img" aria-label="The 224 rows of the plain course, one column per lead"></svg>
+        <p class="small grid-key"><span class="gk gk-t" aria-hidden="true"></span>position of the treble in each row <span class="gk gk-on" aria-hidden="true"></span>rows in play <span class="gk gk-rep" aria-hidden="true"></span>row rung twice</p>
+      </div>
+      <div class="checks-side">
+        <fieldset class="examples">
+          <legend>Method shown</legend>
+          <label><input type="radio" name="ex" value="current" checked> Current method (true)</label>
+          <label><input type="radio" name="ex" value="false"> A false method</label>
+          <label><input type="radio" name="ex" value="loose_only"> Passes the looser rule only</label>
+        </fieldset>
+        <p class="ex-text" id="ex-text"></p>
+        <p class="verdict-line" id="rule-verdict" aria-live="polite"></p>
+        <div class="coset" id="coset"></div>
+        <p class="small" id="recount">Your browser is counting them again&hellip;</p>
+        <p class="small">Richard Smith's 2015 listing asks that one lead is true and the next lead head is new; he published <span data-stat="space.smith_published" data-format="int"></span>. The full proof, the counting recursion and the exact difference between the two rules are in <a href="https://github.com/MACVXACE/unrung/blob/main/PROOF.md">PROOF.md</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="limits" aria-labelledby="limits-h">
-  <div class="wrap"><div class="prose">
-    <h2 id="limits-h">Limits and sources</h2>
+<section id="limits" class="sec" aria-labelledby="limits-h">
+  <div class="wrap"><div class="sec-head"><p class="eyebrow">Fine print</p><h2 id="limits-h">Limits and sources</h2></div><div class="limits-grid"><div class="prose">
     <ul>
       <li>One family only. Of <span data-stat="named.td_major" data-format="int"></span> named eight-bell treble-dodging methods, <span data-stat="named.in_scope" data-format="int"></span> are in this space; the library holds <span data-stat="named.library_total" data-format="int"></span> methods in all.</li>
       <li>"True" means the plain course is true. It says nothing about longer compositions.</li>
@@ -253,17 +372,18 @@
       <li>Early periods have few methods: everything up to 1929 is pooled into one group of <span data-stat="timeline.bins.0.n" data-format="int"></span>.</li>
       <li>Our lead heads agree with the library's for <span data-stat="named.leadheads_agree" data-format="int"></span> of <span data-stat="named.leadheads_checked" data-format="int"></span> named methods.</li>
     </ul>
+    </div><div class="prose">
     <h3>Sources</h3>
     <ul class="sources">
       <li>Method names, notation and dates: the Central Council of Church Bell Ringers methods collection, dated <span data-stat="meta.collection_date" data-format="date"></span>, <a href="https://methods.cccbr.org.uk/">methods.cccbr.org.uk</a>.</li>
-      <li>The five methods in the listening test are read from the first leads printed in Henry Hubbard, <a href="https://archive.org/details/elementsofcampan00hubbiala"><cite>Elements of Campanalogia</cite></a>, 3rd edition, Norwich, 1868 (public domain).</li>
+      <li>The five methods in the blind test are read from the first leads printed in Henry Hubbard, <a href="https://archive.org/details/elementsofcampan00hubbiala"><cite>Elements of Campanalogia</cite></a>, 3rd edition, Norwich, 1868 (public domain).</li>
       <li>Combination roll-ups: <a href="https://jaharrison.me.uk/Ringing/Glossary/C.html">John Harrison's ringing glossary</a>, which also gives the open handstroke lead.</li>
       <li>Richard Smith, <a href="https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-April/025421.html">ringing-theory list, 30 April 2015</a>.</li>
       <li>Roger Bailey's <a href="https://www.ringing.info/all-surprise-major/">Well-Formed Surprise Major</a> collection: <span data-stat="space.bailey_well_formed_surprise_major.n" data-format="int"></span> methods under tighter rules.</li>
       <li>Central Council reports for <a href="http://www.methods.org.uk/archive/ccmr1973.htm">1973</a> and <a href="http://www.methods.org.uk/archive/ccmr1988.htm">1988</a>; the 1952 Manchester account at <a href="https://www.ringing.info/shaggy.html">ringing.info</a>.</li>
     </ul>
     <p class="small">Data built <span data-stat="meta.built" data-format="date"></span> with random seed <span data-stat="meta.seed"></span>. The idea, proof, analysis, code and text were produced with heavy AI assistance (Claude, by Anthropic); the README says who did what.</p>
-  </div></div>
+  </div></div></div>
 </section>
 </main>
 
@@ -279,6 +399,7 @@
 
 <script src="engine.js"></script>
 <script src="audio.js"></script>
+<script src="belfry.js"></script>
 <script src="charts.js"></script>
 <script src="sky.js"></script>
 <script src="challenge.js"></script>

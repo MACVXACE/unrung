@@ -49,12 +49,13 @@ def build(mode, out):
     if mode == 'full' and out.is_relative_to(DEFAULT_OUT['public-safe'].resolve()):
         raise SystemExit('full mode may not write docs/')
     files = {}
-    for p in sorted((ROOT / 'site').iterdir()):
+    for p in sorted((ROOT / 'site').rglob('*')):
         if p.is_file() and not p.name.startswith('.'):
+            rel = p.relative_to(ROOT / 'site').as_posix()
             if p.suffix == '.html':
-                files[p.name] = strip_mode(p.read_text(), MODES[1 - MODES.index(mode)]).encode()
+                files[rel] = strip_mode(p.read_text(), MODES[1 - MODES.index(mode)]).encode()
             else:
-                files[p.name] = p.read_bytes()
+                files[rel] = p.read_bytes()
     data = dict(DATA, **({'data/named.json': NAMED} if mode == 'full' else {}))
     for rel, src in data.items():
         if not src.exists():

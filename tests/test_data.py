@@ -269,6 +269,10 @@ def test_sky(S8, sky, results):
     draws = {rng.randrange(sky['total']) for _ in range(sky['bright_from_draws'])}
     assert all(b[0] in draws for b in sky['bright'])
     assert [b[0] for b in sky['bright']] == sorted({b[0] for b in sky['bright']})
+    t, q = sky['tradeoff'], results['tradeoff']['sample']['quadrants']
+    assert t['from_draws'] == results['meta']['sample_n'] == sum(t['drawn']) and len(t['drawn']) == len(t['both']) == t['grid'] ** 2
+    assert min(t['drawn']) > 200 and all(0 <= k <= n for k, n in zip(t['both'], t['drawn']))
+    assert round(sum(t['both']) / t['from_draws'], 4) == q['more_runs_fewer_turns']
     for k, runs in sky['bright']:
         assert S8.features(*S8.unrank(k))['runs'] == runs >= thr
 

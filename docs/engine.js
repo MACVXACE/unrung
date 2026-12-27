@@ -49,14 +49,17 @@
     return idx;
   }
   function rowArray(r) { return Array.from(PERMS.subarray(r * n, r * n + n)); }
-  function rowRuns(arr) {
-    var c = 0;
+  // Four-bell runs: positions 1-4 or 5-8 hold four consecutive bells in order, up or down.
+  // Returns the 0-based start positions (0 and/or 4); works on 0- or 1-based bell numbers.
+  function runSpans(arr) {
+    var out = [];
     for (var j = 0; j < n; j += 4) {
       var d0 = arr[j + 1] - arr[j], d1 = arr[j + 2] - arr[j + 1], d2 = arr[j + 3] - arr[j + 2];
-      if ((d0 === 1 && d1 === 1 && d2 === 1) || (d0 === -1 && d1 === -1 && d2 === -1)) c++;
+      if ((d0 === 1 && d1 === 1 && d2 === 1) || (d0 === -1 && d1 === -1 && d2 === -1)) out.push(j);
     }
-    return c;
+    return out;
   }
+  function rowRuns(arr) { return runSpans(arr).length; }
   // Combination roll-up: the row ends in two of bells 4, 5, 6 (either order) and then 78.
   function rowCrus(arr) {
     return arr[6] === 6 && arr[7] === 7 && arr[4] !== arr[5] && arr[4] >= 3 && arr[4] <= 5 && arr[5] >= 3 && arr[5] <= 5 ? 1 : 0;
@@ -326,6 +329,24 @@
       regular: path && GSET[g] === 1 && g !== l, lead_head: rowArray(L).map(function (x) { return x + 1; })
     };
   }
+  // Check k (0..7) as a coset: row j of the half-lead against the 14 relabellings d.r_i, d in D.
+  // loose: d is in the smaller set of Smith's rule ({e, g, l, gl} for check 1, {e, g} otherwise),
+  // with l the lead-end change and g the half-lead reflection, as in PROOF.md section 7.
+  // match: d.r_i is row j. Loose elements come first, then the rest of D in the engine's order.
+  function coset(mm, k) {
+    init();
+    var m = idx(mm);
+    if (!m || !(k >= 0 && k < 8)) return null;
+    var rows = halfRows(m.half), g = reflection(rows[H - 1], m.half[H - 1]);
+    var i = 4 * (k >> 1) + (k & 1), j = i + 2, l = APPLY[m.le], L = APPLY[g * K + m.le];
+    var loose = k === 0 ? [0, g, l, L] : [0, g], els = loose.slice();
+    G.forEach(function (d) { if (els.indexOf(d) < 0) els.push(d); });
+    var bells = function (x) { return rowArray(x).map(function (b) { return b + 1; }); };
+    return { i: i, j: j, place: T[i] + 1, target: bells(rows[j]), rows: els.map(function (d) {
+      var x = relabel(d, rows[i]);
+      return { row: bells(x), loose: loose.indexOf(d) >= 0, match: x === rows[j] };
+    }) };
+  }
   function courseOf(half, le) { return course({ half: half, le: le }); }
   function hilbert(size, d) {
     var x = 0, y = 0, t = d;
@@ -347,7 +368,8 @@
   }
 
   var api = { init: init, unrank: unrank, rank: rank, notation: notation, parse: parse, course: course,
-    pairs: pairs, features: features, checks: checks, courseOf: courseOf, hilbert: hilbert, hilbertInv: hilbertInv };
+    pairs: pairs, features: features, checks: checks, coset: coset, courseOf: courseOf, hilbert: hilbert, hilbertInv: hilbertInv,
+    runSpans: runSpans };
   root.Unrung = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

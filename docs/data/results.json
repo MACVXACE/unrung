@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-27T16:45:54+00:00",
+  "built": "2026-12-27T20:53:18+00:00",
   "seed": 20150430,
   "sample_n": 300000,
   "bootstrap_b": 5000,
@@ -11,8 +11,8 @@
   "collection_date": "2026-12-22",
   "sha256": "afb43ea6b3c72b7a91d238d5fabca50532c064b641afdca592f3e08e725fc932",
   "attribution": "Method names, notation and performance dates: Central Council of Church Bell Ringers methods collection (methods.cccbr.org.uk).",
-  "sample_seconds": 8.9,
-  "build_seconds": 87.0
+  "sample_seconds": 9.5,
+  "build_seconds": 91.3
  },
  "space": {
   "total": 501783677,
@@ -43,16 +43,16 @@
    "brute_lead_true": 3229
   },
   "count_seconds": {
-   "course_true_forward": 4.6,
-   "course_true_rank_tables": 5.0,
-   "smith_rule_single_process_sum": 35.6,
-   "regular_no_truth": 4.5,
+   "course_true_forward": 5.0,
+   "course_true_rank_tables": 5.3,
+   "smith_rule_single_process_sum": 36.1,
+   "regular_no_truth": 4.9,
    "exact_metric_distributions": {
-    "runs": 16.5,
-    "crus": 14.9,
-    "turns": 15.7,
-    "crus_5678": 13.9,
-    "crus_no5678": 14.4
+    "runs": 18.2,
+    "crus": 15.9,
+    "turns": 16.3,
+    "crus_5678": 15.1,
+    "crus_no5678": 15.1
    },
    "note": "Python, one process per count, measured on the build machine (arm64, Darwin)"
   },

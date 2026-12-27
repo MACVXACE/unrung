@@ -15,7 +15,11 @@ build_site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_site)
 
 PAGE_SOURCE = {'index.html', 'style.css', 'app.js', 'audio.js', 'charts.js', 'sky.js', 'challenge.js', 'proof.js',
-               'engine.js', 'worker.js'}
+               'engine.js', 'worker.js', 'belfry.js'}
+PAGE_ASSETS = {'favicon.svg', 'og-image.png'}          # made by the lead; fonts/ holds the self-hosted fonts
+CANONICAL = 'https://macvxace.github.io/unrung/'
+REPO = 'https://github.com/MACVXACE/unrung'
+PROOF_URL = REPO + '/blob/main/PROOF.md'
 
 
 def test_strip_mode():
@@ -69,8 +73,49 @@ def test_docs_is_the_current_public_safe_build(tmp_path):
 
 
 def test_page_weight():
+    """Self-hosted fonts and the link-preview image included."""
     total = sum(p.stat().st_size for p in (ROOT / 'docs').rglob('*') if p.is_file())
-    assert total < 400_000, total
+    assert total < 700_000, total
+
+
+def test_site_file_set():
+    """site/ holds the page source, the two images and the fonts with their licences, nothing else."""
+    top = {p.name for p in (ROOT / 'site').iterdir() if p.is_file() and not p.name.startswith('.')}
+    assert top == PAGE_SOURCE | PAGE_ASSETS, top ^ (PAGE_SOURCE | PAGE_ASSETS)
+    fonts = {p.name for p in (ROOT / 'site' / 'fonts').iterdir()}
+    assert fonts == {'inter-tight.woff2', 'plex-sans.woff2', 'plex-sans-italic.woff2', 'plex-mono-400.woff2', 'plex-mono-600.woff2',
+                     'OFL-ibm-plex.txt', 'OFL-inter-tight.txt'}, fonts
+
+
+def test_self_hosted():
+    """No request leaves the site: no http(s) URL in the stylesheet, every font face is a local woff2 that exists, and
+    index.html loads no external script, stylesheet, font or image (links, canonical and link-preview meta excepted)."""
+    css = (ROOT / 'site' / 'style.css').read_text()
+    assert not re.search(r'https?:|//[a-z]', css, re.I)
+    faces = re.findall(r'url\(([^)]+)\)', css)
+    assert len(faces) == 5 and all((ROOT / 'site' / f.strip('\'"')).is_file() for f in faces), faces
+    html = (ROOT / 'site' / 'index.html').read_text()
+    for tag in re.findall(r'<(?:script|link|img|source|iframe)\b[^>]*>', html, re.I):
+        url = re.search(r'\b(?:src|href)\s*=\s*"([^"]*)"', tag)
+        if 'rel="canonical"' in tag:
+            assert url.group(1) == CANONICAL
+            continue
+        assert url and not re.match(r'[a-z]+:|//', url.group(1), re.I) and (ROOT / 'site' / url.group(1)).is_file(), tag
+    for js in sorted((ROOT / 'site').glob('*.js')):
+        assert not re.search(r'(fetch|import|importScripts|Worker)\s*\(\s*[\'"`]https?:', js.read_text()), js.name
+
+
+def test_meta_numbers_match_results(results):
+    """Numbers in the head (description, link preview) are the computed ones, and the hero's words fit the count."""
+    html = (ROOT / 'site' / 'index.html').read_text()
+    head = html[:html.index('</head>')]
+    metas = re.findall(r'<(?:meta|title)[^>]*>', head) + re.findall(r'<title>([^<]*)</title>', head)
+    nums = {int(x.replace(',', '')) for m in metas for x in re.findall(r'\d{1,3}(?:,\d{3})+|\d{4,}', m)}
+    nums -= {1200, 630}                                  # og:image width and height
+    assert nums == {results['space']['total'], results['named']['in_scope']}, nums
+    assert re.search(r'og:image:width" content="1200"', head) and re.search(r'og:image:height" content="630"', head)
+    assert f'content="{CANONICAL}og-image.png"' in head and f'href="{CANONICAL}"' in head
+    assert 'Half a billion patterns.' in html and 0.45e9 <= results['space']['total'] < 0.55e9
 
 
 @pytest.fixture(scope='module')
@@ -119,7 +164,8 @@ def test_no_named_data_in_data_or_tracked_files(forbidden):
 
 @page_test
 def test_no_named_data_in_the_page(forbidden):
-    files = sorted((ROOT / 'site').glob('*')) + [p for p in (ROOT / 'docs').glob('*') if p.is_file()]
+    files = [p for p in sorted((ROOT / 'site').rglob('*')) if p.is_file()]
+    files += [p for p in sorted((ROOT / 'docs').rglob('*')) if p.is_file() and 'data' not in p.relative_to(ROOT / 'docs').parts]
     bad = {str(p.relative_to(ROOT)): leaks(p, forbidden)[:5] for p in files}
     assert not {k: v for k, v in bad.items() if v}
 
@@ -221,7 +267,10 @@ def test_page_sky_values_resolve(sky):
     paths = re.findall(r'data-sky="([^"]+)"', html)
     assert {'bright_runs_at_least', 'bright_share_of_space_exact', 'bright_from_draws'} <= set(paths)
     for p in paths:
-        assert isinstance(sky[p], (int, float)) and not isinstance(sky[p], bool), p
+        v = sky
+        for k in p.split('.'):
+            v = v[k]
+        assert isinstance(v, (int, float)) and not isinstance(v, bool), p
     assert sky['bright_runs_at_least'] == 27 and 0.004 < sky['bright_share_of_space_exact'] < 0.006
 
 
@@ -234,16 +283,21 @@ def test_only_method_generation_entries_mark_the_timeline(results):
 
 
 def test_public_page_wording():
-    """No '1%' for the white stars, no claim that ringers still ring the classics, one link to the real repository,
-    the only date claim in the challenge is 'in print by 1868', and the public-safe footer line is there."""
+    """No '1%' for the white stars, no claim that ringers still ring the classics, GitHub only as the real repository
+    (footer link once, nav link, PROOF.md link) or the canonical address, the only date claim in the blind test is 'in
+    print by 1868', and the public-safe footer line is there."""
     html = (ROOT / 'docs' / 'index.html').read_text()
-    page = ' '.join((ROOT / 'site' / f).read_text() for f in ('index.html', 'app.js', 'challenge.js', 'sky.js'))
+    page = ' '.join((ROOT / 'site' / f).read_text() for f in ('index.html', 'app.js', 'challenge.js', 'sky.js', 'proof.js', 'charts.js', 'audio.js'))
     assert not re.search(r'(?<![\d.])1%', page)
     assert not re.search(r'still (ring|use)', page, re.I)
-    link = '<a href="https://github.com/MACVXACE/unrung">github.com/MACVXACE/unrung</a>'
+    link = f'<a href="{REPO}">github.com/MACVXACE/unrung</a>'
     assert page.count(link) == html.count(link) == 1
-    assert not re.search(r'github|gitlab|repositor', page.replace(link, ''), re.I)
-    card = html[html.index('id="challenge"'):html.index('id="inspector"')]
+    hrefs = re.findall(r'href="([^"]*github[^"]*)"', page, re.I)
+    assert set(hrefs) <= {REPO, PROOF_URL, CANONICAL} and PROOF_URL in hrefs and hrefs.count(REPO) == 2, hrefs
+    rest = page.replace(link, '').replace(f'<a class="gh" href="{REPO}">GitHub ↗</a>', '').replace(f'href="{PROOF_URL}"', '')
+    rest = rest.replace(CANONICAL, '')
+    assert not re.search(r'github|gitlab|repositor', rest, re.I), re.findall(r'.{30}github.{30}', rest, re.I)
+    card = html[html.index('id="challenge"'):html.index('id="atlas"')]
     assert re.findall(r'\b1[6-9]\d\d\b|\b20\d\d\b', re.sub(r'<[^>]+>', ' ', card)) == ['1868']
     assert ('Aggregate corpus statistics derived from the CCCBR Methods Library; individual modern method names '
             'and dates are omitted pending library reuse permission.') in html
@@ -263,3 +317,76 @@ console.log(JSON.stringify({ min: A.MIN_BLOW_SECONDS, len: [1,2,3,4,5,6,7,8].map
     tempo = float(re.search(r'tempo:\s*([\d.]+)', src).group(1))
     assert out['min'] <= tempo <= 0.12
     assert sum(out['len']) * 4 < 6_000_000
+
+
+@page_test
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not installed')
+def test_coset_strip_matches_the_checks(results, challenge):
+    """engine.js coset(m, k): row j of check k against the 14 relabellings d.r_i, d in D, with Smith's smaller set first.
+    For the proof examples, a classic, 100 random ranks and mutated half-leads that are still regular: 14 different rows,
+    exactly 4 loose elements in check 1 and 2 in the others (the identity first, so row i itself is listed), a strict
+    match exactly when checks() says the pair clashes, a loose match exactly when Smith's rule fails it, and for a true
+    method every listed row is a row of its plain course (Theorem 1)."""
+    out = node_json(r"""
+const U = require(process.argv[1]), R = require(process.argv[2]), C = require(process.argv[3]);
+U.init();
+let s = 12345; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+const ms = [R.proof.examples.false, R.proof.examples.loose_only, U.parse(C.classics[0].notation)];
+for (let i = 0; i < 100; i++) ms.push(U.unrank(Math.floor(rnd() * R.space.total)));
+const CH = ['', '12', '14', '16', '18', '34', '36', '38', '56', '58', '78', '1234', '1236', '1238', '1256', '1258', '1278', '1456', '1458', '1478', '1678', '3456', '3458', '3478', '3678', '5678', '123456', '123458', '123478', '123678', '125678', '145678', '345678'];
+let mutants = 0;
+for (let i = 0; mutants < 200 && i < 20000; i++) {
+  const m = ms[3 + (i % 100)], h = m.half.slice(); h[Math.floor(rnd() * 16)] = CH[Math.floor(rnd() * CH.length)];
+  const c = U.checks({ half: h, le: m.le });
+  if (c && c.regular) { ms.push({ half: h, le: m.le }); mutants++; }
+}
+const bad = []; let strict = 0, loose = 0, n = 0;
+for (const m of ms) {
+  const c = U.checks(m), course = c.true_course ? new Set(U.courseOf(m.half, m.le).map(r => r.join(''))) : null;
+  for (let k = 0; k < 8; k++) {
+    const cs = U.coset(m, k), rows = cs.rows, sm = rows.some(r => r.match), lm = rows.some(r => r.match && r.loose);
+    const ok = rows.length === 14 && new Set(rows.map(r => r.row.join(''))).size === 14 && rows.filter(r => r.loose).length === (k ? 2 : 4)
+      && rows[0].loose && cs.i === c.pairs[k].i && cs.j === c.pairs[k].j && sm === c.pairs[k].clash && lm === c.pairs[k].loose_clash
+      && (!course || rows.every(r => course.has(r.row.join('')))) && rows.filter(r => r.match).length <= 1;
+    n++; strict += sm; loose += lm;
+    if (!ok) bad.push([k, m.half.join('.'), m.le]);
+  }
+}
+console.log(JSON.stringify({ n, bad: bad.slice(0, 5), strict, loose, mutants }));
+""", ROOT / 'site' / 'engine.js', ROOT / 'data' / 'results.json', ROOT / 'data' / 'public' / 'challenge.json')
+    assert not out['bad'] and out['n'] == 8 * (103 + out['mutants']) and out['mutants'] == 200, out
+    assert out['strict'] > out['loose'] > 0, out            # both rules are exercised, and the loose one fails less often
+
+
+@page_test
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not installed')
+def test_run_markers_count_the_engine_runs(challenge):
+    """The blind test and the rows diagram mark runs with engine.js runSpans (the same rule as rowRuns): summed over the
+    224 rows of a plain course it gives the method's four-bell runs from features() and, for the classics, the figure
+    in challenge.json. Rounds has a run at both ends."""
+    out = node_json(r"""
+const U = require(process.argv[1]), C = require(process.argv[2]);
+U.init();
+const res = [];
+const ms = C.classics.map(c => [U.parse(c.notation), c.runs]);
+for (const r of [0, 1, 4057, 123456789, 501783676]) ms.push([U.unrank(r), null]);
+for (const [m, want] of ms) {
+  const marks = U.courseOf(m.half, m.le).slice(0, 224).reduce((a, row) => a + U.runSpans(row).length, 0);
+  res.push({ marks, runs: U.features(m).runs, want });
+}
+console.log(JSON.stringify({ res, rounds: U.runSpans([1, 2, 3, 4, 5, 6, 7, 8]), back: U.runSpans([8, 7, 6, 5, 4, 3, 2, 1]), none: U.runSpans([1, 3, 2, 4, 5, 7, 6, 8]) }));
+""", ROOT / 'site' / 'engine.js', ROOT / 'data' / 'public' / 'challenge.json')
+    for r in out['res']:
+        assert r['marks'] == r['runs'] and (r['want'] is None or r['want'] == r['runs']), r
+    assert out['rounds'] == [0, 4] and out['back'] == [0, 4] and out['none'] == []
+
+
+@page_test
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not installed')
+def test_verdict_odds_are_binomial():
+    """The end card's 'guessing alone gets at least k right' is P(X >= k) for X ~ Binomial(5, 1/2)."""
+    from math import comb
+    out = node_json("const C = require(process.argv[1]); console.log(JSON.stringify([0,1,2,3,4,5].map(k => C.atLeast(k, 5))));",
+                    ROOT / 'site' / 'challenge.js')
+    for k, v in enumerate(out):
+        assert abs(v - sum(comb(5, i) for i in range(k, 6)) / 32) < 1e-12, (k, v)
