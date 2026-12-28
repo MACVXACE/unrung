@@ -104,6 +104,4 @@ To view the page locally: `python3 -m http.server -d docs 8000`.
 
 The code and text in this repository are under the [MIT License](LICENSE). It does not cover the Central Council's library, which is not included here, or the quoted sources. The fonts in `site/fonts/` are Inter Tight and IBM Plex, under the SIL Open Font License.
 
-## AI assistance
-
-This project was built with heavy AI assistance. Claude (Anthropic) proposed the topic, derived the counting method and the proof, chose and ran the statistics, researched the history, transcribed the 1868 methods from a scan, and wrote the code, tests, page, pictures and this text. I gave the brief and the requirements, set the visual direction, and chose which of the findings the page leads with. Separate Claude agents reviewed the work and re-derived the main count with independent code.
+> **AI assistance:** Explored, implemented, and adversarially audited with Claude Code (`claude-opus-5-6` and `claude-opus-5-5`), with workflow design, visual/product direction, review, and publication by Varun Bajpai. All counts, statistical results, and site data are deterministically reproducible via `pytest` and verified in `PROOF.md`.
