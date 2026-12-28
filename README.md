@@ -104,4 +104,4 @@ To view the page locally: `python3 -m http.server -d docs 8000`.
 
 The code and text in this repository are under the [MIT License](LICENSE). It does not cover the Central Council's library, which is not included here, or the quoted sources. The fonts in `site/fonts/` are Inter Tight and IBM Plex, under the SIL Open Font License.
 
-> **AI assistance:** Explored, implemented, and adversarially audited with Claude Code (`claude-opus-5-6` and `claude-opus-5-5`), with workflow design, visual/product direction, review, and publication by Varun Bajpai. All counts, statistical results, and site data are deterministically reproducible via `pytest` and verified in `PROOF.md`.
+> **AI assistance:** Topic exploration, proof derivation, code, and initial prose were generated with Claude Code (`claude-opus-5-6` and `claude-opus-5-5`), under workflow design, visual/product direction, review, and publication by Varun Bajpai. The count is proved in `PROOF.md`; the statistics and site data are checked by `pytest`.
